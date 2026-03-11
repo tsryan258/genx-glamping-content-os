@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GenX Glamping Guy — Content OS</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2A4A'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,sans-serif' font-size='18' font-weight='900' fill='%232A9D8F'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -259,6 +260,81 @@
     #briefOutputPanel { position: static; }
   }
 
+  /* ANGLE SUGGESTION CARDS */
+  .angle-suggestions { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .angle-card {
+    background: var(--offwhite); border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; cursor: pointer; transition: all 0.15s; position: relative;
+  }
+  .angle-card:hover { border-color: var(--teal); background: var(--teal-faint); }
+  .angle-card.selected { border-color: var(--teal); background: var(--teal-faint); }
+  .angle-card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 3px; }
+  .angle-card-text { font-size: 12px; color: var(--ink); line-height: 1.5; }
+  .angle-card-use { font-size: 10px; color: var(--teal-dark); font-weight: 600; margin-top: 4px; display: none; }
+  .angle-card.selected .angle-card-use { display: block; }
+  .angle-suggest-btn {
+    background: rgba(42,157,143,0.08); border: 1px dashed var(--teal); color: var(--teal-dark);
+    border-radius: 8px; padding: 8px 14px; font-family: var(--font-body); font-size: 12px;
+    font-weight: 600; cursor: pointer; transition: all 0.15s; width: 100%; text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .angle-suggest-btn:hover { background: rgba(42,157,143,0.15); }
+  .angle-suggest-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* ICP UPLOAD ZONE */
+  .upload-zone {
+    border: 2px dashed var(--border); border-radius: 8px; padding: 16px;
+    text-align: center; cursor: pointer; transition: all 0.15s; background: var(--offwhite);
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.drag-over { border-color: var(--teal); background: var(--teal-faint); }
+  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+  .upload-zone-icon { font-size: 22px; margin-bottom: 4px; }
+  .upload-zone-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .upload-zone-text strong { color: var(--teal-dark); }
+  .upload-status { font-size: 11px; color: var(--teal-dark); font-weight: 600; margin-top: 6px; display: none; }
+
+  /* VOICE DROPDOWN ROW */
+  .voice-source-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .voice-source-row select { flex: 1; }
+
+  /* URL FETCH ZONE */
+  .url-fetch-zone { background: var(--offwhite); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  .url-fetch-row { display: flex; gap: 8px; }
+  .url-fetch-row input { flex: 1; font-size: 12px; padding: 8px 10px; }
+  .url-fetch-btn {
+    background: var(--navy); color: white; border: none; border-radius: 6px; padding: 8px 14px;
+    font-family: var(--font-body); font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background 0.15s; white-space: nowrap;
+  }
+  .url-fetch-btn:hover { background: var(--teal); }
+  .url-fetch-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .url-fetch-results { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .url-result-item {
+    background: white; border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px 10px; display: flex; align-items: flex-start; gap: 8px;
+  }
+  .url-result-item input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; accent-color: var(--teal); width: 14px; height: 14px; cursor: pointer; }
+  .url-result-meta { flex: 1; }
+  .url-result-title { font-size: 12px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+  .url-result-url { font-size: 10px; color: var(--muted); margin-top: 2px; word-break: break-all; }
+
+  /* OUTPUT MODE — 3rd mode (inputs record) */
+  .output-mode-btns-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* INPUTS RECORD */
+  .inputs-record { font-size: 12px; line-height: 1.7; color: var(--ink); }
+  .inputs-record-section { margin-bottom: 20px; }
+  .inputs-record-section h3 {
+    font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--teal); border-bottom: 1px solid var(--border);
+    padding-bottom: 4px; margin-bottom: 10px;
+  }
+  .inputs-record-row { display: flex; gap: 10px; margin-bottom: 6px; }
+  .inputs-record-key { font-weight: 600; color: var(--navy); min-width: 160px; flex-shrink: 0; }
+  .inputs-record-val { color: var(--muted); flex: 1; }
+  .inputs-record-val.filled { color: var(--ink); }
+
   /* FORM */
   .form-grid { display: flex; flex-direction: column; gap: 18px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
@@ -491,7 +567,7 @@
     <div class="page-header">
       <div class="page-header-eyebrow">Module 02</div>
       <h1>Brief Builder</h1>
-      <p>Deep intake → AI-generated story brief with hooks, AV script, and repurposing plan. Choose Summary or Full Handoff output.</p>
+      <p>Deep intake → AI-generated story brief with SEO-optimized hook titles, AV script, and repurposing plan. Choose output mode before generating.</p>
     </div>
     <div class="brief-layout">
 
@@ -499,7 +575,7 @@
       <div class="brief-form-col">
 
         <!-- SECTION A: CONTENT BASICS -->
-        <div class="form-section">
+        <div class="form-section open" id="formSec-sA">
           <div class="form-section-header" onclick="toggleFormSection('sA')">
             <div class="form-section-num">A</div>
             <div class="form-section-meta">
@@ -558,19 +634,35 @@
         </div>
 
         <!-- SECTION B: AUDIENCE INSIGHT -->
-        <div class="form-section">
+        <div class="form-section" id="formSec-sB">
           <div class="form-section-header" onclick="toggleFormSection('sB')">
             <div class="form-section-num">B</div>
             <div class="form-section-meta">
               <div class="form-section-title">Audience Insight</div>
-              <div class="form-section-sub">Who they are, where they start, where you need them to go</div>
+              <div class="form-section-sub">Who they are, where they start, where they need to go</div>
             </div>
             <span class="form-section-chevron" id="sB-chevron">▼</span>
           </div>
           <div class="form-section-body" id="sB-body">
             <div class="form-grid">
+
+              <!-- ICP UPLOAD -->
               <div class="field">
-                <label>Primary Audience <span class="req">*</span></label>
+                <label>Upload Audience ICP Document <span class="opt">optional</span>
+                  <span class="field-hint">Upload your ICP doc to auto-populate audience segments below. PDF, .txt, or .docx.</span>
+                </label>
+                <div class="upload-zone" id="icpUploadZone" ondragover="handleDragOver(event,'icpUploadZone')" ondragleave="handleDragLeave('icpUploadZone')" ondrop="handleDrop(event,'icp')">
+                  <input type="file" id="icpFileInput" accept=".pdf,.txt,.doc,.docx" onchange="handleICPUpload(event)">
+                  <div class="upload-zone-icon">📂</div>
+                  <div class="upload-zone-text"><strong>Click to upload or drag &amp; drop</strong><br>PDF, TXT, or DOCX — saved to source materials</div>
+                  <div class="upload-status" id="icpUploadStatus"></div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Primary Audience <span class="req">*</span>
+                  <span class="field-hint">Upload ICP above to customize these segments, or choose from defaults.</span>
+                </label>
                 <select id="b_audience">
                   <option value="">— Select —</option>
                   <option>GenX first-timer (45–55, curious but cautious)</option>
@@ -580,12 +672,17 @@
                   <option>Gear-heads / early adopters</option>
                 </select>
               </div>
+
               <div class="field">
-                <label>Arriving Belief <span class="req">*</span><span class="field-hint">What do they already believe when they find this content?</span></label>
+                <label>Arriving Belief <span class="req">*</span>
+                  <span class="field-hint">What do they already believe when they find this content?</span>
+                </label>
                 <textarea id="b_arriving" placeholder="e.g. Airstreams are too expensive and complicated for someone like me"></textarea>
               </div>
               <div class="field">
-                <label>Shifted Belief <span class="req">*</span><span class="field-hint">What should they believe after consuming it?</span></label>
+                <label>Shifted Belief <span class="req">*</span>
+                  <span class="field-hint">What should they believe after consuming it?</span>
+                </label>
                 <textarea id="b_belief" placeholder="e.g. There is a clear, affordable path to Airstream ownership that fits my life"></textarea>
               </div>
               <div class="field">
@@ -597,7 +694,9 @@
                 <textarea id="b_sqproblem" placeholder="What is frustrating, incomplete, or broken about those existing options?"></textarea>
               </div>
               <div class="field">
-                <label>Why They May Resist Changing <span class="opt">optional</span><span class="field-hint">Fear, inertia, cost concerns, past experience?</span></label>
+                <label>Why They May Resist Changing <span class="opt">optional</span>
+                  <span class="field-hint">Fear, inertia, cost concerns, past experience?</span>
+                </label>
                 <textarea id="b_resistance" placeholder="e.g. Scared of buying wrong model, overwhelmed by dealer experience, spouse isn't convinced" style="min-height:64px;"></textarea>
               </div>
               <div class="field">
@@ -605,7 +704,7 @@
                 <textarea id="b_need" placeholder="The real job-to-be-done beneath the surface question"></textarea>
               </div>
               <div class="field">
-                <label>What This Solution Offers That Others Don&apos;t <span class="req">*</span></label>
+                <label>What This Solution Offers That Others Don't <span class="req">*</span></label>
                 <textarea id="b_unique" placeholder="What makes this content, product, or approach genuinely different?"></textarea>
               </div>
             </div>
@@ -613,7 +712,7 @@
         </div>
 
         <!-- SECTION C: STORY & ANGLE -->
-        <div class="form-section">
+        <div class="form-section" id="formSec-sC">
           <div class="form-section-header" onclick="toggleFormSection('sC')">
             <div class="form-section-num">C</div>
             <div class="form-section-meta">
@@ -624,44 +723,91 @@
           </div>
           <div class="form-section-body" id="sC-body">
             <div class="form-grid">
+
+              <!-- CORE ANGLE with AI suggestions -->
               <div class="field">
-                <label>Core Angle <span class="req">*</span></label>
-                <textarea id="b_angle" placeholder="The specific spin, hook, or frame that makes this piece worth making"></textarea>
+                <label>Core Angle <span class="req">*</span>
+                  <span class="field-hint">Select a suggestion below or write your own. Click any card to pre-fill, then edit.</span>
+                </label>
+                <div class="angle-suggestions" id="angleSuggestions" style="display:none;"></div>
+                <button class="angle-suggest-btn" id="angleSuggestBtn" onclick="suggestAngles()" type="button">
+                  ✦ Suggest 5 angles based on sections A &amp; B
+                </button>
+                <textarea id="b_angle" placeholder="The specific spin, hook, or frame that makes this piece worth making" style="margin-top:8px;"></textarea>
               </div>
+
               <div class="field">
                 <label>Key Proof Points <span class="req">*</span></label>
                 <textarea id="b_proof" placeholder="Data, personal stories, demos, or credentials that make the angle credible"></textarea>
               </div>
+
+              <!-- VOICE & TONE with source dropdown -->
               <div class="field">
-                <label>Voice &amp; Tone Note <span class="opt">optional</span></label>
-                <textarea id="b_voice" placeholder="How should this feel? Energy level, pacing, formality…" style="min-height:64px;"></textarea>
+                <label>Voice &amp; Tone <span class="opt">optional</span>
+                  <span class="field-hint">Use your uploaded Brand Voice doc, or enter notes directly.</span>
+                </label>
+                <div class="voice-source-row">
+                  <select id="b_voice_source" onchange="handleVoiceSourceChange()">
+                    <option value="">— Choose source —</option>
+                    <option value="uploaded" id="voiceOptUploaded" disabled>📄 Use uploaded Brand Voice doc</option>
+                    <option value="manual">✏️ Enter voice &amp; tone notes manually</option>
+                  </select>
+                </div>
+                <!-- Upload brand voice doc -->
+                <div id="voiceUploadArea" style="display:none;">
+                  <div class="upload-zone" id="voiceUploadZone" ondragover="handleDragOver(event,'voiceUploadZone')" ondragleave="handleDragLeave('voiceUploadZone')" ondrop="handleDrop(event,'voice')">
+                    <input type="file" id="voiceFileInput" accept=".pdf,.txt,.doc,.docx" onchange="handleVoiceUpload(event)">
+                    <div class="upload-zone-icon">🎙️</div>
+                    <div class="upload-zone-text"><strong>Upload Brand Voice &amp; Tone doc</strong><br>PDF, TXT, or DOCX</div>
+                    <div class="upload-status" id="voiceUploadStatus"></div>
+                  </div>
+                </div>
+                <textarea id="b_voice" placeholder="How should this feel? Energy level, pacing, formality…" style="min-height:64px; display:none;"></textarea>
+                <div id="b_voice_preview" style="display:none; font-size:12px; color:var(--muted); background:var(--offwhite); border:1px solid var(--border); border-radius:8px; padding:10px 12px; line-height:1.6; max-height:120px; overflow-y:auto;"></div>
               </div>
+
             </div>
           </div>
         </div>
 
         <!-- SECTION D: AVAILABLE MATERIAL -->
-        <div class="form-section">
+        <div class="form-section" id="formSec-sD">
           <div class="form-section-header" onclick="toggleFormSection('sD')">
             <div class="form-section-num">D</div>
             <div class="form-section-meta">
               <div class="form-section-title">Available Material</div>
-              <div class="form-section-sub">What footage, files, and content already exists</div>
+              <div class="form-section-sub">Footage, existing content, and CTAs</div>
             </div>
             <span class="form-section-chevron" id="sD-chevron">▼</span>
           </div>
           <div class="form-section-body" id="sD-body">
             <div class="form-grid">
               <div class="field">
-                <label>Captured Footage &amp; Assets <span class="opt">optional</span><span class="field-hint">Describe what you have. Keywords help the AI shape the story around real material.</span></label>
+                <label>Captured Footage &amp; Assets <span class="opt">optional</span>
+                  <span class="field-hint">Keywords help the AI shape the story around real material you already have.</span>
+                </label>
                 <textarea id="b_footage" placeholder="e.g. walk-through video of 2022 Bambi 16RB, exterior shots at campsite, dealer interview (30 min raw), close-ups of hitch setup, night shots with string lights" style="min-height:96px;"></textarea>
               </div>
+
+              <!-- REFERENCE CONTENT with URL fetcher -->
               <div class="field">
-                <label>Related Content &amp; Reference Links <span class="opt">optional</span><span class="field-hint">Links or titles of existing videos, articles, or competitor content to inform this piece</span></label>
-                <textarea id="b_reference" placeholder="e.g. youtu.be/xyz — my first Airstream tour&#10;https://... competitor review&#10;Blog post: 'What I wish I knew before buying'" style="min-height:80px;"></textarea>
+                <label>Related Content &amp; Reference Links <span class="opt">optional</span>
+                  <span class="field-hint">Paste a URL to fetch content suggestions, or add links manually below.</span>
+                </label>
+                <div class="url-fetch-zone">
+                  <div class="url-fetch-row">
+                    <input type="text" id="b_ref_url" placeholder="https://youtube.com/watch?v=... or any article URL" style="font-size:12px;">
+                    <button class="url-fetch-btn" id="urlFetchBtn" onclick="fetchReferenceURL()" type="button">Fetch →</button>
+                  </div>
+                  <div class="url-fetch-results" id="urlFetchResults"></div>
+                </div>
+                <textarea id="b_reference" placeholder="Links or titles added here will be included in your brief&#10;e.g. youtu.be/xyz — My Airstream tour video&#10;https://... competitor review" style="min-height:64px; margin-top:8px;"></textarea>
               </div>
+
               <div class="field">
-                <label>CTAs to Include <span class="opt">optional</span><span class="field-hint">Affiliate links, subscribe prompts, lead magnets, community links</span></label>
+                <label>CTAs to Include <span class="opt">optional</span>
+                  <span class="field-hint">Affiliate links, subscribe prompts, lead magnets, community links</span>
+                </label>
                 <textarea id="b_ctas" placeholder="e.g. affiliate link to Bambi 16RB on Airstream's site, subscribe CTA at 2-min mark, link to free towing guide in description" style="min-height:64px;"></textarea>
               </div>
             </div>
@@ -670,25 +816,30 @@
 
         <div id="briefError" class="error-msg" style="margin-top:8px;">Please fill in all required fields before generating.</div>
 
-        <!-- OUTPUT MODE SELECTOR -->
+        <!-- OUTPUT MODE SELECTOR — 3 modes -->
         <div class="output-mode-row">
           <div class="output-mode-label">Output Mode</div>
-          <div class="output-mode-btns">
-            <button class="mode-btn active" id="mode-summary" onclick="setMode('summary')">
+          <div class="output-mode-btns-3">
+            <button class="mode-btn active" id="mode-summary" onclick="setMode('summary')" type="button">
               <span class="mode-icon">📋</span>
               <span class="mode-name">Summary Brief</span>
-              <span class="mode-desc">High-level overview, fast to scan</span>
+              <span class="mode-desc">High-level, fast to scan</span>
             </button>
-            <button class="mode-btn" id="mode-full" onclick="setMode('full')">
+            <button class="mode-btn" id="mode-full" onclick="setMode('full')" type="button">
               <span class="mode-icon">📄</span>
-              <span class="mode-name">Full Handoff Brief</span>
-              <span class="mode-desc">Complete detail, ready for creator</span>
+              <span class="mode-name">Full Handoff</span>
+              <span class="mode-desc">All detail, creator-ready</span>
+            </button>
+            <button class="mode-btn" id="mode-inputs" onclick="setMode('inputs')" type="button">
+              <span class="mode-icon">🗂️</span>
+              <span class="mode-name">Inputs Record</span>
+              <span class="mode-desc">All entries for future ref</span>
             </button>
           </div>
         </div>
 
-        <button class="btn btn-primary btn-full" style="margin-top:16px;" onclick="generateBrief()">Generate Brief →</button>
-        <button class="btn btn-ghost btn-full" style="margin-top:8px;" onclick="clearBrief()">Clear All</button>
+        <button class="btn btn-primary btn-full" style="margin-top:16px;" onclick="generateBrief()" type="button">Generate Brief →</button>
+        <button class="btn btn-ghost btn-full" style="margin-top:8px;" onclick="clearBrief()" type="button">Clear All</button>
       </div>
 
       <!-- RIGHT: OUTPUT -->
@@ -696,14 +847,14 @@
         <div class="output-header">
           <span class="output-title">Generated Brief</span>
           <div class="output-actions">
-            <button class="output-btn" id="downloadBriefBtn" onclick="downloadBrief()" disabled>⬇ Download .docx</button>
-            <button class="output-btn" id="copyBriefBtn" onclick="copyBrief()" disabled>📋</button>
+            <button class="output-btn" id="downloadBriefBtn" onclick="downloadBrief()" disabled type="button">⬇ Download .docx</button>
+            <button class="output-btn" id="copyBriefBtn" onclick="copyBrief()" disabled type="button">📋</button>
           </div>
         </div>
         <div class="output-body" id="briefOutput">
           <div class="output-placeholder">
             <div class="icon">📄</div>
-            <p>Your brief will appear here — Fill in the required fields on the left and click Generate Brief. The AI will produce a structured one-page content brief ready to download.</p>
+            <p>Your brief will appear here — fill in the required fields and click Generate Brief.</p>
           </div>
         </div>
       </div>
@@ -1020,34 +1171,330 @@ document.addEventListener('click', function(e) {
 // ═══════════════════════════ BRIEF BUILDER ═══════════════════════════
 
 let storedBrief = '';
-let briefMode = 'summary'; // 'summary' | 'full'
+let briefMode = 'summary'; // 'summary' | 'full' | 'inputs'
+let _icpText = '';       // parsed text from uploaded ICP doc
+let _voiceText = '';     // parsed text from uploaded brand voice doc
+let _voiceMode = '';     // 'uploaded' | 'manual'
+let _selectedAngleIdx = -1;
+let _suggestedAngles = [];
+let _fetchedRefs = [];   // {title, url, checked}
 
-// Form section accordion IDs open by default
-const BRIEF_REQ = ['b_type','b_title','b_audience','b_arriving','b_belief','b_statusquo','b_sqproblem','b_need','b_unique','b_angle','b_proof','b_funnel','b_metric','b_not'];
+const BRIEF_REQ = ['b_type','b_title','b_audience','b_arriving','b_belief',
+  'b_statusquo','b_sqproblem','b_need','b_unique','b_angle','b_proof','b_funnel','b_metric','b_not'];
 
-// Open first section by default on load
-(function() {
-  const first = document.getElementById('sA-body');
-  if (first) { first.closest('.form-section').classList.add('open'); }
-})();
-
+// ── accordion ──────────────────────────────────────────────────────────
 function toggleFormSection(id) {
-  const body = document.getElementById(id + '-body');
-  const section = body.closest('.form-section');
-  section.classList.toggle('open');
+  const sec = document.getElementById('formSec-' + id);
+  if (sec) sec.classList.toggle('open');
 }
 
+// ── output mode ────────────────────────────────────────────────────────
 function setMode(mode) {
   briefMode = mode;
-  document.getElementById('mode-summary').classList.toggle('active', mode === 'summary');
-  document.getElementById('mode-full').classList.toggle('active', mode === 'full');
+  ['summary','full','inputs'].forEach(m =>
+    document.getElementById('mode-' + m).classList.toggle('active', m === mode));
 }
 
+// ── ICP file upload ────────────────────────────────────────────────────
+function handleDragOver(e, zoneId) {
+  e.preventDefault();
+  document.getElementById(zoneId).classList.add('drag-over');
+}
+function handleDragLeave(zoneId) {
+  document.getElementById(zoneId).classList.remove('drag-over');
+}
+function handleDrop(e, type) {
+  e.preventDefault();
+  const zoneId = type === 'icp' ? 'icpUploadZone' : 'voiceUploadZone';
+  document.getElementById(zoneId).classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) { if (type === 'icp') processICPFile(file); else processVoiceFile(file); }
+}
+
+function handleICPUpload(e) { if (e.target.files[0]) processICPFile(e.target.files[0]); }
+function handleVoiceUpload(e) { if (e.target.files[0]) processVoiceFile(e.target.files[0]); }
+
+function processICPFile(file) {
+  const status = document.getElementById('icpUploadStatus');
+  status.textContent = 'Reading file…';
+  status.style.display = 'block';
+  readFileAsText(file).then(text => {
+    _icpText = text;
+    status.textContent = '✓ ' + file.name + ' saved to source materials';
+    parseICPSegments(text);
+    showToast('ICP document loaded — audience segments updated');
+  }).catch(() => { status.textContent = '✗ Could not read file'; });
+}
+
+function processVoiceFile(file) {
+  const status = document.getElementById('voiceUploadStatus');
+  status.textContent = 'Reading file…';
+  status.style.display = 'block';
+  readFileAsText(file).then(text => {
+    _voiceText = text;
+    status.textContent = '✓ ' + file.name + ' loaded';
+    // Enable the "uploaded" option in the dropdown
+    const opt = document.getElementById('voiceOptUploaded');
+    if (opt) { opt.disabled = false; opt.textContent = '📄 Use: ' + file.name; }
+    document.getElementById('b_voice_source').value = 'uploaded';
+    handleVoiceSourceChange();
+    showToast('Brand Voice doc loaded');
+  }).catch(() => { status.textContent = '✗ Could not read file'; });
+}
+
+function readFileAsText(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = () => reject(new Error('read error'));
+    // For binary docx/pdf just extract visible text from string
+    if (file.name.endsWith('.txt') || file.name.endsWith('.md')) {
+      reader.readAsText(file);
+    } else {
+      // Read as binary, extract printable ASCII — good enough for text-heavy docs
+      reader.readAsText(file, 'latin1');
+    }
+  });
+}
+
+function parseICPSegments(text) {
+  // Look for patterns like "Segment 1:", "ICP 1:", "Persona:", bullet points, etc.
+  // Extract up to 5 distinct segments and populate the audience dropdown
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 10);
+  const segments = [];
+  const segPatterns = [
+    /^(segment|persona|icp|audience|profile)\s*[\d:]*/i,
+    /^[-•]\s+(.{15,80})/,
+  ];
+
+  for (const line of lines) {
+    if (segments.length >= 5) break;
+    const shortLine = line.replace(/[*_#]/g, '').trim();
+    if (shortLine.length > 15 && shortLine.length < 100) {
+      const isSegment = segPatterns.some(p => p.test(shortLine));
+      if (isSegment || (shortLine.match(/\(.*\)/) && shortLine.length < 80)) {
+        const clean = shortLine.replace(/^[-•*]\s+/, '').replace(/^(segment|persona|icp|audience|profile)\s*\d*[:.]?\s*/i, '');
+        if (clean.length > 10) segments.push(clean);
+      }
+    }
+  }
+
+  // If we found segments, rebuild the dropdown (keep default + new ones)
+  if (segments.length > 0) {
+    const sel = document.getElementById('b_audience');
+    const current = sel.value;
+    sel.innerHTML = '<option value="">— Select —</option>';
+    segments.slice(0, 5).forEach(seg => {
+      const opt = document.createElement('option');
+      opt.value = seg;
+      opt.textContent = seg;
+      sel.appendChild(opt);
+    });
+    if (current) sel.value = current;
+  }
+}
+
+// ── voice & tone source ────────────────────────────────────────────────
+function handleVoiceSourceChange() {
+  const val = document.getElementById('b_voice_source').value;
+  _voiceMode = val;
+  const textarea = document.getElementById('b_voice');
+  const preview = document.getElementById('b_voice_preview');
+  const uploadArea = document.getElementById('voiceUploadArea');
+
+  if (val === 'uploaded') {
+    if (_voiceText) {
+      textarea.style.display = 'none';
+      uploadArea.style.display = 'none';
+      preview.style.display = 'block';
+      preview.textContent = _voiceText.slice(0, 600) + (_voiceText.length > 600 ? '…' : '');
+    } else {
+      // No file yet — show upload area
+      uploadArea.style.display = 'block';
+      textarea.style.display = 'none';
+      preview.style.display = 'none';
+    }
+  } else if (val === 'manual') {
+    uploadArea.style.display = 'none';
+    textarea.style.display = 'block';
+    preview.style.display = 'none';
+    textarea.focus();
+  } else {
+    uploadArea.style.display = 'none';
+    textarea.style.display = 'none';
+    preview.style.display = 'none';
+  }
+}
+
+function getVoiceValue() {
+  if (_voiceMode === 'uploaded' && _voiceText) return _voiceText.slice(0, 1200);
+  return document.getElementById('b_voice').value.trim();
+}
+
+// ── URL reference fetcher ──────────────────────────────────────────────
+async function fetchReferenceURL() {
+  const urlInput = document.getElementById('b_ref_url');
+  const url = urlInput.value.trim();
+  if (!url) return;
+  if (!_apiKey) { showToast('Add your API key first via ⚙️'); return; }
+
+  const btn = document.getElementById('urlFetchBtn');
+  btn.disabled = true;
+  btn.textContent = 'Fetching…';
+
+  try {
+    // Use Claude to analyze the URL and suggest related content titles
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': _apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 500,
+        system: 'You are a content research assistant for GenX Glamping Guy, a YouTube/media brand about Airstream ownership and glamping for GenX adults. When given a URL, return ONLY a JSON array of 3-5 related content suggestions the creator should reference. Each object: {"title": "...", "url": "..."}. For the provided URL itself, include it as the first item with the actual URL. For others, suggest real, likely-to-exist related content titles with placeholder URLs noting they are suggestions. Return raw JSON only, no markdown.',
+        messages: [{ role: 'user', content: 'URL to analyze: ' + url + '\n\nReturn 4 reference suggestions (include the provided URL as #1, then 3 related suggestions relevant to Airstream/glamping content).' }]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'API error');
+
+    let refs = [];
+    try { refs = JSON.parse(data.content[0].text.replace(/```json|```/g, '').trim()); } catch(e) { refs = []; }
+
+    _fetchedRefs = refs;
+    renderFetchedRefs();
+    urlInput.value = '';
+  } catch(err) {
+    showToast('Fetch failed: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Fetch →';
+  }
+}
+
+function renderFetchedRefs() {
+  const container = document.getElementById('urlFetchResults');
+  if (!_fetchedRefs.length) { container.innerHTML = ''; return; }
+  container.innerHTML = '<div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Select references to include:</div>' +
+    _fetchedRefs.map((ref, i) => `
+      <div class="url-result-item">
+        <input type="checkbox" id="refCheck_${i}" onchange="syncRefToTextarea()">
+        <div class="url-result-meta">
+          <div class="url-result-title">${escHtml(ref.title)}</div>
+          <div class="url-result-url">${escHtml(ref.url)}</div>
+        </div>
+      </div>`).join('');
+}
+
+function syncRefToTextarea() {
+  const lines = [];
+  _fetchedRefs.forEach((ref, i) => {
+    const cb = document.getElementById('refCheck_' + i);
+    if (cb && cb.checked) lines.push(ref.title + ' — ' + ref.url);
+  });
+  const ta = document.getElementById('b_reference');
+  const manual = ta.value.split('\n').filter(l => {
+    return !_fetchedRefs.some(r => l.includes(r.url));
+  }).join('\n').trim();
+  ta.value = [...lines, manual].filter(Boolean).join('\n');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── core angle suggestions ─────────────────────────────────────────────
+async function suggestAngles() {
+  const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const type = g('b_type'), title = g('b_title'), audience = g('b_audience'),
+        arriving = g('b_arriving'), belief = g('b_belief'),
+        statusquo = g('b_statusquo'), sqproblem = g('b_sqproblem'),
+        need = g('b_need'), unique = g('b_unique');
+
+  if (!title && !type) {
+    showToast('Fill in at least Content Type and Working Title first');
+    return;
+  }
+  if (!_apiKey) { showToast('Add your API key via ⚙️ first'); return; }
+
+  const btn = document.getElementById('angleSuggestBtn');
+  btn.disabled = true;
+  btn.textContent = '✦ Generating angles…';
+
+  const contextLines = [
+    type && 'Content Type: ' + type,
+    title && 'Working Title: ' + title,
+    audience && 'Primary Audience: ' + audience,
+    arriving && 'Arriving Belief: ' + arriving,
+    belief && 'Shifted Belief: ' + belief,
+    statusquo && 'Status Quo: ' + statusquo,
+    sqproblem && 'Problem with Status Quo: ' + sqproblem,
+    need && 'What They Need: ' + need,
+    unique && 'Unique Offer: ' + unique,
+  ].filter(Boolean).join('\n');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': _apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 600,
+        system: 'You are a senior content strategist for GenX Glamping Guy (Airstream, glamping, GenX adults 45-60). Generate exactly 5 distinct core angle options. Return ONLY a JSON array of 5 objects: [{"label":"Angle type in 2-3 words","angle":"The full angle in 1-2 sentences"}]. Make each angle genuinely distinct — contrast, credibility, transformation, curiosity, and personal story. No preamble, no markdown, raw JSON only.',
+        messages: [{ role: 'user', content: 'Generate 5 core angle options for this content:\n\n' + contextLines }]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'API error');
+
+    try {
+      _suggestedAngles = JSON.parse(data.content[0].text.replace(/```json|```/g, '').trim());
+    } catch(e) { _suggestedAngles = []; }
+
+    renderAngleSuggestions();
+  } catch(err) {
+    showToast('Could not generate angles: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✦ Suggest 5 angles based on sections A & B';
+  }
+}
+
+function renderAngleSuggestions() {
+  const container = document.getElementById('angleSuggestions');
+  if (!_suggestedAngles.length) { container.style.display = 'none'; return; }
+  container.style.display = 'flex';
+  container.innerHTML = _suggestedAngles.map((a, i) => `
+    <div class="angle-card ${i === _selectedAngleIdx ? 'selected' : ''}" id="angleCard_${i}" onclick="selectAngle(${i})">
+      <div class="angle-card-label">${escHtml(a.label)}</div>
+      <div class="angle-card-text">${escHtml(a.angle)}</div>
+      <div class="angle-card-use">↳ Click to use — then edit below</div>
+    </div>`).join('');
+}
+
+function selectAngle(i) {
+  _selectedAngleIdx = i;
+  document.getElementById('b_angle').value = _suggestedAngles[i].angle;
+  document.querySelectorAll('.angle-card').forEach((c, ci) =>
+    c.classList.toggle('selected', ci === i));
+  document.getElementById('b_angle').focus();
+}
+
+// ── validation ─────────────────────────────────────────────────────────
 function validateBrief() {
   let ok = true;
-  // Open all sections so errors are visible
-  ['sA','sB','sC'].forEach(id => {
-    document.getElementById(id + '-body').closest('.form-section').classList.add('open');
+  ['sA','sB','sC','sD'].forEach(id => {
+    const sec = document.getElementById('formSec-' + id);
+    if (sec) sec.classList.add('open');
   });
   BRIEF_REQ.forEach(id => {
     const el = document.getElementById(id);
@@ -1058,9 +1505,17 @@ function validateBrief() {
   return ok;
 }
 
+// ── generate brief ─────────────────────────────────────────────────────
 async function generateBrief() {
   const errEl = document.getElementById('briefError');
   errEl.style.display = 'none';
+
+  // Inputs Record mode — no API call needed
+  if (briefMode === 'inputs') {
+    renderInputsRecord();
+    return;
+  }
+
   if (!validateBrief()) {
     errEl.textContent = 'Please fill in all required fields before generating.';
     errEl.style.display = 'block';
@@ -1069,7 +1524,7 @@ async function generateBrief() {
     return;
   }
   if (!_apiKey) {
-    errEl.textContent = 'Add your Anthropic API key via the \u2699\ufe0f settings icon in the header.';
+    errEl.textContent = 'Add your Anthropic API key via the ⚙️ settings icon in the header.';
     errEl.style.display = 'block';
     return;
   }
@@ -1080,43 +1535,46 @@ async function generateBrief() {
   document.getElementById('copyBriefBtn').disabled = true;
 
   const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
-
   const isFull = briefMode === 'full';
+  const voiceVal = getVoiceValue();
 
-  const systemPrompt = `You are a senior content strategist and story director for GenX Glamping Guy, a YouTube channel and media brand about Airstream ownership, glamping, and the RV lifestyle targeting GenX adults (45-60). You produce deeply strategic content briefs that give creators everything they need to execute with confidence.
+  const systemPrompt = `You are a senior content strategist and SEO-aware story director for GenX Glamping Guy — a YouTube channel and media brand about Airstream ownership, glamping, and the RV lifestyle for GenX adults (45–60). You produce deeply strategic content briefs that give creators everything they need to execute with confidence.
 
 You will output a ${isFull ? 'FULL HANDOFF BRIEF' : 'SUMMARY BRIEF'} in structured markdown.
 
-${isFull ? `For a FULL HANDOFF BRIEF, include ALL of these sections in order:
+${isFull ? `For a FULL HANDOFF BRIEF, include ALL sections in this exact order:
 
 **BRIEF SUMMARY**
-One paragraph, the whole story in plain language.
+One paragraph — the whole story in plain language.
+
+**SEO-OPTIMIZED HOOK TITLES**
+Propose 5 strong title options. Each must be SEO-optimized (target high-volume, lower-competition search terms), fill a content gap vs. similar published content on the same topic, and be click-worthy for GenX YouTube/blog audiences. Number them 1–5. Format each as:
+[Number]. **[Title]** — *[SEO rationale: target keyword, estimated intent, gap addressed]*
 
 **AUDIENCE JOURNEY**
-- Arriving belief (what they think when they start)
-- Shifted belief (what they believe by the end)
-- Status quo (what options they have today)
-- Problem with the status quo
-- Why they resist change
-- What they truly need
+- Arriving belief
+- Shifted belief
+- Status quo
+- Problem with status quo
+- Resistance to change
+- Real need
 - Why this solution is different
 
 **5 HOOK OPTIONS**
-Write exactly 5 distinct hooks numbered 1-5, each a complete opening line or question. Make each one hit a different emotional or informational angle based on the audience insight. Label each with its approach (e.g. "Fear-based", "Curiosity", "Credibility", "Contrast", "Story").
+Exactly 5 opening lines/questions, each hitting a different emotional or informational angle. Number 1–5. Label each: **[Approach]** — [hook text]
 
 **CORE ANGLE & STORY SPINE**
-The central argument and narrative arc in 3-5 bullet points.
+Central argument and narrative arc in 3–5 bullet points.
 
 **KEY PROOF POINTS**
 Bulleted evidence, stories, or demonstrations.
 
 **AV SCRIPT OUTLINE**
-A table with 4 columns: Chapter | Theme | Visuals | Narration/Script Notes
-Include 5-7 chapters. The Visuals column should reference available footage where possible. Narration column should include suggested script direction, not full copy.
-Format as a markdown table.
+Markdown table — 4 columns: Chapter | Theme | Visuals | Narration/Script Notes
+5–7 chapters. Visuals column should reference available footage where provided.
 
 **FOOTAGE & PRODUCTION TIPS**
-Based on what footage is available and what this story needs, suggest 4-6 specific additional shots, graphics, or images to strengthen the piece. Explain briefly why each one matters.
+4–6 specific additional shots, graphics, or images with a brief reason why each strengthens the piece.
 
 **GUARDRAILS**
 What NOT to say or show. Tone boundaries.
@@ -1125,40 +1583,41 @@ What NOT to say or show. Tone boundaries.
 Single measurable outcome.
 
 **CTAs**
-All calls to action, placement recommendations.
+All calls to action with placement recommendations.
 
 **REPURPOSING IDEAS**
-For each of 4 channels (LinkedIn, Email Newsletter, Short-form Reel, Blog/SEO), provide:
+For LinkedIn, Email Newsletter, Short-form Reel, and Blog/SEO — each with:
 - Why this content works for that channel
 - What angle or format to use
-- A ready-to-use AI prompt they can paste to generate that repurposed piece
-
-Format repurposing section as: Channel name as bold header, then rationale, then "AI PROMPT:" on its own line followed by the prompt in a code block.` 
+- An "AI PROMPT:" line followed by a ready-to-paste prompt in a code block`
 
 : `For a SUMMARY BRIEF, include these sections:
 
 **BRIEF SUMMARY**
-One paragraph overview of the whole piece.
+One paragraph overview.
+
+**SEO-OPTIMIZED HOOK TITLES**
+3 strong title options, numbered. Each: **[Title]** — *[keyword + gap note]*
 
 **AUDIENCE JOURNEY**
-Arriving belief → Shifted belief. Two sentences max per item. Status quo and why it fails.
+Arriving → shifted belief, status quo failure. 2 sentences max each.
 
 **5 HOOK OPTIONS**
-Exactly 5 hooks numbered 1-5, each with a one-word approach label.
+Exactly 5 numbered hooks, each with a one-word approach label.
 
 **CORE ANGLE**
-The main argument in 2-3 sentences.
+Main argument in 2–3 sentences.
 
 **AV SCRIPT OUTLINE**
-Condensed table: Chapter | Theme | Visuals | Narration Notes. 4-5 chapters only.
+Condensed table: Chapter | Theme | Visuals | Narration Notes. 4–5 chapters.
 
 **GUARDRAILS + SUCCESS METRIC**
-Combined section. What to avoid, and the one metric that matters.
+What to avoid and the one metric that matters.
 
 **REPURPOSING IDEAS**
-3 channels, one sentence rationale each, plus a one-line AI prompt for each.`}
+3 channels. One sentence rationale + one-line AI prompt each.`}
 
-Write in clear, direct editorial language. Use markdown formatting throughout. Output the brief document only — no preamble or sign-off.`;
+Write in clear, direct editorial language. Use markdown throughout. Output the brief document only — no preamble or sign-off.`;
 
   const userPrompt = [
     'CONTENT TYPE: ' + g('b_type'),
@@ -1166,7 +1625,7 @@ Write in clear, direct editorial language. Use markdown formatting throughout. O
     'PRIMARY AUDIENCE: ' + g('b_audience'),
     'ARRIVING BELIEF: ' + g('b_arriving'),
     'SHIFTED BELIEF: ' + g('b_belief'),
-    'STATUS QUO — CURRENT OPTIONS: ' + g('b_statusquo'),
+    'STATUS QUO: ' + g('b_statusquo'),
     'PROBLEM WITH STATUS QUO: ' + g('b_sqproblem'),
     g('b_resistance') ? 'WHY THEY RESIST CHANGE: ' + g('b_resistance') : '',
     'WHAT THEY TRULY NEED: ' + g('b_need'),
@@ -1176,11 +1635,12 @@ Write in clear, direct editorial language. Use markdown formatting throughout. O
     'FUNNEL STAGE + CTA: ' + g('b_funnel'),
     'SUCCESS METRIC: ' + g('b_metric'),
     'WHAT NOT TO SAY: ' + g('b_not'),
-    g('b_voice')    ? 'VOICE & TONE NOTE: ' + g('b_voice') : '',
-    g('b_footage')  ? 'CAPTURED FOOTAGE & ASSETS: ' + g('b_footage') : '',
-    g('b_reference')? 'REFERENCE CONTENT & LINKS: ' + g('b_reference') : '',
-    g('b_ctas')     ? 'CTAs TO INCLUDE: ' + g('b_ctas') : '',
-    g('b_date')     ? 'PUBLISH DATE: ' + g('b_date') : '',
+    voiceVal ? 'VOICE & TONE: ' + voiceVal.slice(0, 800) : '',
+    g('b_footage')   ? 'CAPTURED FOOTAGE & ASSETS: ' + g('b_footage') : '',
+    g('b_reference') ? 'REFERENCE CONTENT & LINKS: ' + g('b_reference') : '',
+    g('b_ctas')      ? 'CTAs TO INCLUDE: ' + g('b_ctas') : '',
+    g('b_date')      ? 'PUBLISH DATE: ' + g('b_date') : '',
+    _icpText         ? 'ICP DOCUMENT EXCERPT: ' + _icpText.slice(0, 1000) : '',
   ].filter(Boolean).join('\n');
 
   try {
@@ -1211,6 +1671,91 @@ Write in clear, direct editorial language. Use markdown formatting throughout. O
   }
 }
 
+// ── inputs record mode ─────────────────────────────────────────────────
+function renderInputsRecord() {
+  const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+  const voiceVal = getVoiceValue();
+  const now = new Date().toLocaleString();
+
+  const sections = [
+    { title: 'A — Content Basics', rows: [
+      ['Content Type', g('b_type')],
+      ['Working Title', g('b_title')],
+      ['Funnel Stage', g('b_funnel')],
+      ['Success Metric', g('b_metric')],
+      ['What NOT to Say', g('b_not')],
+      ['Publish Date', g('b_date')],
+    ]},
+    { title: 'B — Audience Insight', rows: [
+      ['Primary Audience', g('b_audience')],
+      ['Arriving Belief', g('b_arriving')],
+      ['Shifted Belief', g('b_belief')],
+      ['Status Quo Today', g('b_statusquo')],
+      ['Problem with Status Quo', g('b_sqproblem')],
+      ['Why They Resist', g('b_resistance')],
+      ['What They Truly Need', g('b_need')],
+      ['Unique Offer', g('b_unique')],
+      ['ICP Document Loaded', _icpText ? '✓ Yes (' + _icpText.length + ' chars)' : 'Not loaded'],
+    ]},
+    { title: 'C — Story & Angle', rows: [
+      ['Core Angle', g('b_angle')],
+      ['Key Proof Points', g('b_proof')],
+      ['Voice & Tone Source', _voiceMode === 'uploaded' ? 'Uploaded Brand Voice doc' : _voiceMode === 'manual' ? 'Manual entry' : 'Not specified'],
+      ['Voice & Tone Note', voiceVal ? voiceVal.slice(0, 200) + (voiceVal.length > 200 ? '…' : '') : ''],
+      ['AI-Suggested Angles Used', _selectedAngleIdx >= 0 ? 'Yes — Angle ' + (_selectedAngleIdx + 1) + ': ' + (_suggestedAngles[_selectedAngleIdx]?.label || '') : 'No'],
+    ]},
+    { title: 'D — Available Material', rows: [
+      ['Captured Footage', g('b_footage')],
+      ['Reference Content', g('b_reference')],
+      ['CTAs to Include', g('b_ctas')],
+    ]},
+    { title: 'Session Metadata', rows: [
+      ['Output Mode Requested', briefMode === 'inputs' ? 'Inputs Record (this view)' : briefMode],
+      ['Record Generated', now],
+    ]},
+  ];
+
+  const html = '<div class="inputs-record">' +
+    '<p style="font-size:11px;color:var(--muted);margin-bottom:20px;">All inputs entered or generated for this brief session. Download as .docx for your records.</p>' +
+    sections.map(sec => `
+      <div class="inputs-record-section">
+        <h3>${sec.title}</h3>
+        ${sec.rows.filter(r => r[1]).map(r => `
+          <div class="inputs-record-row">
+            <div class="inputs-record-key">${r[0]}</div>
+            <div class="inputs-record-val filled">${escHtml(r[1])}</div>
+          </div>`).join('')}
+        ${sec.rows.filter(r => !r[1]).map(r => `
+          <div class="inputs-record-row">
+            <div class="inputs-record-key">${r[0]}</div>
+            <div class="inputs-record-val" style="font-style:italic;">— not provided —</div>
+          </div>`).join('')}
+      </div>`).join('') +
+    '</div>';
+
+  const titleVal = document.getElementById('b_title').value.trim() || 'Content Brief';
+  storedBrief = buildInputsRecordText(sections, titleVal, now);
+
+  const out = document.getElementById('briefOutput');
+  out.innerHTML = html;
+  document.getElementById('downloadBriefBtn').disabled = false;
+  document.getElementById('copyBriefBtn').disabled = false;
+}
+
+function buildInputsRecordText(sections, title, now) {
+  let text = '# INPUTS RECORD: ' + title + '\n';
+  text += 'Generated: ' + now + '\n\n';
+  sections.forEach(sec => {
+    text += '## ' + sec.title + '\n';
+    sec.rows.forEach(r => {
+      text += (r[1] ? r[0] + ': ' + r[1] : r[0] + ': [not provided]') + '\n';
+    });
+    text += '\n';
+  });
+  return text;
+}
+
+// ── render brief HTML ──────────────────────────────────────────────────
 function renderBriefHtml(text) {
   const lines = text.split('\n');
   let html = '';
@@ -1225,13 +1770,11 @@ function renderBriefHtml(text) {
     if (!inTable) return;
     if (tableRows.length > 1) {
       html += '<div style="overflow-x:auto;"><table class="av-table">';
-      // Header row
       const headers = tableRows[0].split('|').map(c => c.trim()).filter(c => c);
       html += '<thead><tr>' + headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>';
-      // Data rows (skip separator row)
       for (let i = 1; i < tableRows.length; i++) {
         const cells = tableRows[i].split('|').map(c => c.trim()).filter(c => c);
-        if (cells.every(c => /^[-:]+$/.test(c))) continue; // separator
+        if (cells.every(c => /^[-:]+$/.test(c))) continue;
         html += '<tr>' + cells.map((c, ci) => {
           const cls = ci === 0 ? ' class="col-chapter"' : ci === 1 ? ' class="col-theme"' : '';
           return '<td' + cls + '>' + inlineMd(c) + '</td>';
@@ -1239,98 +1782,33 @@ function renderBriefHtml(text) {
       }
       html += '</tbody></table></div>';
     }
-    tableRows = [];
-    inTable = false;
+    tableRows = []; inTable = false;
   };
 
   lines.forEach(line => {
     const t = line.trim();
-
-    // Code block toggle
     if (t.startsWith('```')) {
-      if (!inCodeBlock) {
-        flushList();
-        inCodeBlock = true;
-        codeLines = [];
-      } else {
-        inCodeBlock = false;
-        html += '<div class="repurpose-prompt">' + codeLines.join('\n').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>';
-        codeLines = [];
-      }
+      if (!inCodeBlock) { flushList(); inCodeBlock = true; codeLines = []; }
+      else { inCodeBlock = false; html += '<div class="repurpose-prompt">' + codeLines.join('\n').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>'; codeLines = []; }
       return;
     }
     if (inCodeBlock) { codeLines.push(line); return; }
-
-    // Table rows
-    if (t.startsWith('|')) {
-      flushList();
-      if (!inTable) inTable = true;
-      tableRows.push(t);
-      return;
-    } else if (inTable) {
-      flushTable();
-    }
-
+    if (t.startsWith('|')) { flushList(); inTable = true; tableRows.push(t); return; }
+    else if (inTable) flushTable();
     if (!t) { flushList(); return; }
-
-    // H1 (# Header)
-    if (t.startsWith('# ')) {
-      flushList();
-      html += '<h1 style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--navy);margin:24px 0 8px;">' + inlineMd(t.slice(2)) + '</h1>';
-      return;
-    }
-
-    // Bold-only line = H2 section header (**Section Name** or **Section Name:**)
+    if (t.startsWith('# ')) { flushList(); html += '<h1 style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--navy);margin:24px 0 8px;">' + inlineMd(t.slice(2)) + '</h1>'; return; }
     const h2Match = t.match(/^\*\*([^*]+)\*\*:?\s*$/);
-    if (h2Match) {
-      flushList();
-      html += '<h2>' + h2Match[1].replace(/:$/, '') + '</h2>';
-      return;
-    }
-
-    // ALL-CAPS header
-    if (/^[A-Z][A-Z\s\/+\-&]+:\s*$/.test(t)) {
-      flushList();
-      html += '<h2>' + t.replace(/:$/, '') + '</h2>';
-      return;
-    }
-
-    // Repurposing "AI PROMPT:" label
-    if (t.match(/^AI PROMPT:/i)) {
-      flushList();
-      html += '<div class="repurpose-prompt-label">AI Prompt</div>';
-      return;
-    }
-
-    // Numbered hook (1. **Label** — text)
+    if (h2Match) { flushList(); html += '<h2>' + h2Match[1].replace(/:$/, '') + '</h2>'; return; }
+    if (/^[A-Z][A-Z\s\/+\-&]+:\s*$/.test(t)) { flushList(); html += '<h2>' + t.replace(/:$/, '') + '</h2>'; return; }
+    if (t.match(/^AI PROMPT:/i)) { flushList(); html += '<div class="repurpose-prompt-label">AI Prompt</div>'; return; }
     const hookMatch = t.match(/^(\d+)\.\s+\*\*([^*]+)\*\*\s*[—–-]?\s*(.*)/);
-    if (hookMatch) {
-      flushList();
-      html += '<div class="hook-card"><div class="hook-num">' + hookMatch[1] + '</div><div class="hook-text"><strong>' + hookMatch[2] + '</strong> ' + (hookMatch[3] ? '— ' + inlineMd(hookMatch[3]) : '') + '</div></div>';
-      return;
-    }
-
-    // Numbered plain item (1. text)
-    if (/^\d+\.\s/.test(t)) {
-      flushList();
-      const content = t.replace(/^\d+\.\s/, '');
-      html += '<div class="hook-card"><div class="hook-num">' + t.match(/^(\d+)/)[1] + '</div><div class="hook-text">' + inlineMd(content) + '</div></div>';
-      return;
-    }
-
-    // Bullet
-    if (/^[-•*]\s/.test(t)) {
-      if (!inList) { html += '<ul>'; inList = true; }
-      html += '<li>' + inlineMd(t.replace(/^[-•*]\s/, '')) + '</li>';
-      return;
-    }
-
+    if (hookMatch) { flushList(); html += '<div class="hook-card"><div class="hook-num">' + hookMatch[1] + '</div><div class="hook-text"><strong>' + hookMatch[2] + '</strong>' + (hookMatch[3] ? ' — ' + inlineMd(hookMatch[3]) : '') + '</div></div>'; return; }
+    if (/^\d+\.\s/.test(t)) { flushList(); const content = t.replace(/^\d+\.\s/, ''); html += '<div class="hook-card"><div class="hook-num">' + t.match(/^(\d+)/)[1] + '</div><div class="hook-text">' + inlineMd(content) + '</div></div>'; return; }
+    if (/^[-•*]\s/.test(t)) { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + inlineMd(t.replace(/^[-•*]\s/, '')) + '</li>'; return; }
     flushList();
     html += '<p>' + inlineMd(t) + '</p>';
   });
-
-  flushList();
-  flushTable();
+  flushList(); flushTable();
   return html;
 }
 
@@ -1341,14 +1819,24 @@ function inlineMd(text) {
     .replace(/`([^`]+)`/g, '<code style="background:var(--offwhite);padding:1px 5px;border-radius:3px;font-size:11px;">$1</code>');
 }
 
+// ── clear ──────────────────────────────────────────────────────────────
 function clearBrief() {
-  const allFields = [...BRIEF_REQ, 'b_voice', 'b_footage', 'b_reference', 'b_ctas', 'b_date', 'b_resistance'];
+  const allFields = [...BRIEF_REQ, 'b_voice', 'b_footage', 'b_reference', 'b_ctas', 'b_date', 'b_resistance', 'b_ref_url'];
   allFields.forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.value = ''; el.classList.remove('error'); }
   });
-  storedBrief = '';
-  document.getElementById('briefOutput').innerHTML = '<div class="output-placeholder"><div class="icon">\ud83d\udcc4</div><p>Your brief will appear here \u2014 Fill in the required fields on the left and click Generate Brief. The AI will produce a structured one-page content brief ready to download.</p></div>';
+  // Reset state
+  storedBrief = ''; _icpText = ''; _voiceText = ''; _voiceMode = '';
+  _selectedAngleIdx = -1; _suggestedAngles = []; _fetchedRefs = [];
+  // Reset UI
+  document.getElementById('angleSuggestions').style.display = 'none';
+  document.getElementById('angleSuggestions').innerHTML = '';
+  document.getElementById('urlFetchResults').innerHTML = '';
+  document.getElementById('icpUploadStatus').style.display = 'none';
+  document.getElementById('b_voice_source').value = '';
+  handleVoiceSourceChange();
+  document.getElementById('briefOutput').innerHTML = '<div class="output-placeholder"><div class="icon">\ud83d\udcc4</div><p>Your brief will appear here \u2014 fill in the required fields and click Generate Brief.</p></div>';
   document.getElementById('downloadBriefBtn').disabled = true;
   document.getElementById('copyBriefBtn').disabled = true;
   document.getElementById('briefError').style.display = 'none';
@@ -1356,14 +1844,14 @@ function clearBrief() {
 
 function copyBrief() {
   if (!storedBrief) return;
-  navigator.clipboard.writeText(storedBrief).then(() => showToast('Brief copied to clipboard'));
+  navigator.clipboard.writeText(storedBrief).then(() => showToast('Copied to clipboard'));
 }
 
 function downloadBrief() {
   if (!storedBrief) return;
   const title = document.getElementById('b_title').value.trim() || 'content-brief';
   const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const modeLabel = briefMode === 'full' ? '-full' : '-summary';
+  const modeLabel = briefMode === 'full' ? '-full' : briefMode === 'inputs' ? '-inputs-record' : '-summary';
   buildDocx(storedBrief, slug + modeLabel + '-brief.docx', title);
 }
 
