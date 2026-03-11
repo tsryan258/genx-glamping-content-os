@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GenX Glamping Guy — Content OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.1.0/docx.js"></script>
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy-light: #243659;
+    --teal: #2A9D8F;
+    --teal-dark: #218276;
+    --teal-faint: rgba(42,157,143,0.08);
+    --red: #E63946;
+    --offwhite: #F4F1EB;
+    --gold: #E9C46A;
+    --gold-faint: rgba(233,196,106,0.15);
+    --ink: #1B2A4A;
+    --muted: #6B7A99;
+    --border: rgba(27,42,74,0.12);
+    --card: #FFFFFF;
+    --bg: #F4F1EB;
+    --font-display: 'Big Shoulders Display', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--teal);
+  }
+
+  .header-brand { display: flex; align-items: baseline; gap: 12px; }
+
+  .header-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    color: white;
+    line-height: 1;
+  }
+  .header-logo span { color: var(--teal); }
+
+  .header-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.9;
+  }
+
+  /* GEAR / API KEY PANEL */
+  .gear-wrap { position: relative; }
+  .gear-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px; transition: all 0.15s;
+    color: rgba(255,255,255,0.65);
+  }
+  .gear-btn:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.3); color: white; }
+  .gear-btn.keyset { border-color: var(--teal); background: rgba(42,157,143,0.2); color: white; }
+  .gear-panel {
+    display: none; position: absolute; top: calc(100% + 10px); right: 0;
+    background: #1e3156; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 16px; width: 300px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.35); z-index: 200;
+  }
+  .gear-panel.open { display: block; }
+  .gear-panel-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); margin-bottom: 8px;
+  }
+  .api-key-row { display: flex; gap: 8px; }
+  .api-key-input {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px; padding: 8px 10px; color: white; font-family: var(--font-body);
+    font-size: 12px; flex: 1; outline: none; transition: border-color 0.2s;
+  }
+  .api-key-input:focus { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(42,157,143,0.2); }
+  .api-key-input::placeholder { color: rgba(255,255,255,0.25); }
+  .api-save-btn {
+    background: var(--teal); border: none; border-radius: 6px; color: white;
+    font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    padding: 8px 12px; cursor: pointer; transition: background 0.15s; white-space: nowrap;
+  }
+  .api-save-btn:hover { background: var(--teal-dark); }
+  .gear-hint { font-size: 11px; color: rgba(255,255,255,0.32); margin-top: 8px; line-height: 1.5; }
+  .gear-status { font-size: 11px; font-weight: 600; margin-top: 8px; color: #4ecdc4; display: none; }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--navy);
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.45);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 20px 12px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.75); }
+  .nav-tab.active { color: white; border-bottom-color: var(--teal); }
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.08);
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .nav-tab.active .tab-num { background: var(--teal); }
+
+  /* MAIN */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px 32px 64px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeUp 0.25s ease forwards; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 32px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+  .page-header-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+  .page-header h1 { font-family: var(--font-display); font-size: 36px; font-weight: 800; color: var(--navy); letter-spacing: 0.01em; line-height: 1.1; }
+  .page-header p { margin-top: 8px; color: var(--muted); font-size: 14px; max-width: 580px; }
+
+  /* CARDS */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+
+  /* TWO-COL (generic, kept for other tabs) */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+  /* BRIEF BUILDER LAYOUT */
+  .brief-layout { display: grid; grid-template-columns: 480px 1fr; gap: 24px; align-items: start; }
+  .brief-form-col { display: flex; flex-direction: column; gap: 10px; }
+
+  /* FORM SECTIONS (accordion) */
+  .form-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .form-section-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; cursor: pointer; background: var(--card); transition: background 0.15s; user-select: none; }
+  .form-section-header:hover { background: var(--teal-faint); }
+  .form-section.open .form-section-header { background: var(--teal-faint); border-bottom: 1px solid var(--border); }
+  .form-section-num { width: 26px; height: 26px; border-radius: 6px; background: var(--navy); color: white; font-family: var(--font-display); font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .form-section.open .form-section-num { background: var(--teal); }
+  .form-section-meta { flex: 1; }
+  .form-section-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--navy); }
+  .form-section-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .form-section-chevron { color: var(--muted); font-size: 11px; transition: transform 0.2s; }
+  .form-section.open .form-section-chevron { transform: rotate(180deg); }
+  .form-section-body { display: none; padding: 18px; }
+  .form-section.open .form-section-body { display: block; }
+
+  /* FIELD HINT */
+  .field-hint { display: block; font-size: 10px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 2px; line-height: 1.4; font-style: italic; }
+
+  /* OUTPUT MODE SELECTOR */
+  .output-mode-row { margin-top: 8px; }
+  .output-mode-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .output-mode-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mode-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; transition: all 0.15s; text-align: left; }
+  .mode-btn:hover { border-color: var(--teal); }
+  .mode-btn.active { border-color: var(--teal); background: var(--teal-faint); }
+  .mode-icon { font-size: 18px; margin-bottom: 2px; }
+  .mode-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--navy); }
+  .mode-btn.active .mode-name { color: var(--teal-dark); }
+  .mode-desc { font-size: 10px; color: var(--muted); line-height: 1.4; }
+
+  /* AV SCRIPT TABLE */
+  .av-table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0 16px; }
+  .av-table th { background: var(--navy); color: white; text-align: left; padding: 8px 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .av-table th:first-child { border-radius: 6px 0 0 0; }
+  .av-table th:last-child { border-radius: 0 6px 0 0; }
+  .av-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+  .av-table tr:nth-child(even) td { background: rgba(42,157,143,0.03); }
+  .av-table tr:last-child td { border-bottom: none; }
+  .av-table .col-chapter { font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .av-table .col-theme { color: var(--teal-dark); font-style: italic; }
+
+  /* HOOK CARDS */
+  .hook-cards { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 16px; }
+  .hook-card { background: var(--offwhite); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+  .hook-num { font-family: var(--font-display); font-size: 18px; font-weight: 900; color: var(--teal); min-width: 24px; line-height: 1.2; }
+  .hook-text { font-size: 13px; color: var(--ink); line-height: 1.6; }
+
+  /* REPURPOSE CARDS */
+  .repurpose-cards { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 16px; }
+  .repurpose-card { background: var(--offwhite); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .repurpose-card-header { padding: 10px 14px; background: var(--navy); display: flex; align-items: center; gap: 8px; }
+  .repurpose-card-channel { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: white; }
+  .repurpose-card-why { font-size: 11px; color: rgba(255,255,255,0.55); margin-left: auto; }
+  .repurpose-card-body { padding: 10px 14px; }
+  .repurpose-card-rationale { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 8px; }
+  .repurpose-prompt-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .repurpose-prompt { font-size: 11px; color: var(--ink); background: white; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; line-height: 1.6; font-family: monospace; white-space: pre-wrap; }
+
+  /* FOOTAGE TIPS */
+  .footage-tips { background: var(--gold-faint); border: 1px solid rgba(233,196,106,0.35); border-radius: 8px; padding: 14px 16px; margin: 8px 0 16px; }
+  .footage-tips-title { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A6B00; margin-bottom: 8px; }
+  .footage-tips ul { padding-left: 16px; }
+  .footage-tips li { font-size: 12px; color: var(--ink); line-height: 1.6; margin-bottom: 4px; }
+
+  @media (max-width: 1100px) {
+    .brief-layout { grid-template-columns: 1fr; }
+    #briefOutputPanel { position: static; }
+  }
+
+  /* FORM */
+  .form-grid { display: flex; flex-direction: column; gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); }
+  .field label .req { color: var(--red); margin-left: 2px; }
+  .field label .opt { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 11px; margin-left: 4px; }
+
+  input[type="text"], input[type="date"], select, textarea {
+    font-family: var(--font-body);
+    font-size: 14px;
+    background: var(--offwhite);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(42,157,143,0.12);
+    background: white;
+  }
+  input.error, select.error, textarea.error {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(230,57,70,0.1);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231B2A4A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+  .field-divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); padding: 0 0 4px; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+    border-radius: 8px; border: none; cursor: pointer; padding: 11px 20px; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--teal); color: white; }
+  .btn-primary:hover:not(:disabled) { background: var(--teal-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(42,157,143,0.3); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--navy); color: var(--navy); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-row { display: flex; gap: 10px; margin-top: 20px; }
+
+  /* OUTPUT */
+  .output-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; position: sticky; top: 92px; }
+  .output-header { background: var(--navy); color: white; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .output-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .output-actions { display: flex; gap: 8px; }
+  .output-btn {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: white;
+    font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .output-btn:hover:not(:disabled) { background: rgba(255,255,255,0.2); }
+  .output-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .output-body { padding: 24px; min-height: 400px; max-height: 72vh; overflow-y: auto; }
+  .output-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 320px; text-align: center; gap: 12px; }
+  .output-placeholder .icon { font-size: 36px; opacity: 0.25; }
+  .output-placeholder p { color: var(--muted); font-size: 13px; max-width: 280px; line-height: 1.6; }
+
+  .brief-doc { font-size: 13px; line-height: 1.7; color: var(--ink); }
+  .brief-doc h2 { font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin: 20px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .brief-doc h2:first-child { margin-top: 0; }
+  .brief-doc p { margin-bottom: 8px; }
+  .brief-doc ul { padding-left: 18px; margin-bottom: 8px; }
+  .brief-doc li { margin-bottom: 4px; }
+  .brief-doc strong { color: var(--navy); font-weight: 600; }
+
+  .loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 320px; gap: 16px; }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--teal); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-state p { color: var(--muted); font-size: 13px; font-weight: 500; animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  .error-msg { background: rgba(230,57,70,0.06); border: 1px solid rgba(230,57,70,0.2); border-radius: 8px; padding: 12px 16px; color: var(--red); font-size: 13px; margin-top: 12px; display: none; }
+
+  /* FLOW */
+  .flow-stages { display: flex; flex-direction: column; gap: 0; }
+  .flow-stage { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+  .flow-stage-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; cursor: pointer; background: var(--card); transition: background 0.15s; user-select: none; }
+  .flow-stage-header:hover { background: var(--teal-faint); }
+  .flow-stage.open .flow-stage-header { background: var(--teal-faint); border-bottom: 1px solid var(--border); }
+  .stage-num { width: 32px; height: 32px; border-radius: 8px; background: var(--navy); color: white; font-family: var(--font-display); font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .flow-stage.open .stage-num { background: var(--teal); }
+  .stage-meta { flex: 1; }
+  .stage-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--navy); }
+  .stage-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .stage-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 9px; border-radius: 20px; white-space: nowrap; }
+  .badge-human { background: var(--gold-faint); color: #9A6B00; border: 1px solid rgba(233,196,106,0.4); }
+  .badge-ai { background: var(--teal-faint); color: var(--teal-dark); border: 1px solid rgba(42,157,143,0.2); }
+  .badge-both { background: rgba(27,42,74,0.06); color: var(--navy); border: 1px solid var(--border); }
+  .stage-chevron { color: var(--muted); transition: transform 0.2s; font-size: 12px; }
+  .flow-stage.open .stage-chevron { transform: rotate(180deg); }
+  .flow-stage-body { display: none; padding: 20px 24px 20px 72px; background: white; }
+  .flow-stage.open .flow-stage-body { display: block; }
+  .flow-detail { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .flow-detail ul { padding-left: 18px; margin-top: 8px; }
+  .flow-detail li { margin-bottom: 6px; }
+  .flow-detail strong { color: var(--ink); font-weight: 600; }
+
+  /* QUALITY GATE */
+  .gate-items { display: flex; flex-direction: column; gap: 10px; }
+  .gate-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 8px; border: 1.5px solid var(--border); cursor: pointer; transition: all 0.15s; background: white; }
+  .gate-item:hover { border-color: var(--teal); }
+  .gate-item.checked { border-color: var(--teal); background: var(--teal-faint); }
+  .gate-check { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--border); flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: white; font-size: 12px; color: transparent; }
+  .gate-item.checked .gate-check { background: var(--teal); border-color: var(--teal); color: white; }
+  .gate-item-content { flex: 1; }
+  .gate-item-label { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+  .gate-item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .gate-item.checked .gate-item-label { color: var(--teal-dark); }
+  .gate-score-row { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: var(--navy); border-radius: 10px; color: white; margin-top: 20px; }
+  .gate-score-num { font-family: var(--font-display); font-size: 40px; font-weight: 900; line-height: 1; color: var(--gold); min-width: 64px; }
+  .gate-score-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+  .gate-score-verdict { font-size: 16px; font-weight: 600; color: white; }
+  .gate-progress { flex: 1; height: 6px; background: rgba(255,255,255,0.12); border-radius: 3px; overflow: hidden; }
+  .gate-progress-fill { height: 100%; background: var(--teal); border-radius: 3px; transition: width 0.4s ease; }
+  .gate-reset { background: none; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 7px 14px; border-radius: 6px; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .gate-reset:hover { border-color: rgba(255,255,255,0.5); color: white; }
+  .gate-categories { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .gate-cat-title { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+
+  /* CHANNELS */
+  .channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .channel-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .channel-card-header { padding: 14px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+  .channel-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .channel-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--navy); }
+  .channel-type { font-size: 11px; color: var(--muted); }
+  .channel-card-body { padding: 14px 18px; }
+  .channel-detail { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .channel-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .channel-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: var(--offwhite); color: var(--muted); border: 1px solid var(--border); }
+
+  /* SKEPTIC */
+  .skeptic-output { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; position: sticky; top: 92px; }
+  .verdict-banner { padding: 18px 24px; display: flex; align-items: center; gap: 16px; }
+  .verdict-icon { font-size: 28px; line-height: 1; }
+  .verdict-label { font-family: var(--font-display); font-size: 22px; font-weight: 900; letter-spacing: 0.05em; }
+  .verdict-GREENLIGHT { background: rgba(42,157,143,0.12); }
+  .verdict-GREENLIGHT .verdict-label { color: var(--teal-dark); }
+  .verdict-DEVELOP { background: var(--gold-faint); }
+  .verdict-DEVELOP .verdict-label { color: #9A6B00; }
+  .verdict-KILL { background: rgba(230,57,70,0.08); }
+  .verdict-KILL .verdict-label { color: var(--red); }
+
+  /* FEEDBACK */
+  .feedback-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .feedback-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .feedback-cadence { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+  .feedback-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .feedback-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .feedback-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .feedback-list li::before { content: '→'; color: var(--teal); flex-shrink: 0; font-size: 11px; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: white; font-size: 13px; font-weight: 500; padding: 10px 18px; border-radius: 8px; opacity: 0; transform: translateY(8px); transition: all 0.2s; pointer-events: none; z-index: 999; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    header { padding: 0 16px; }
+    main { padding: 20px 16px 48px; }
+    .nav-bar { padding: 0 16px; }
+    .nav-tab { padding: 12px 14px 10px; font-size: 11px; }
+    .gate-categories { grid-template-columns: 1fr; }
+    .output-panel { position: static; }
+    .skeptic-output { position: static; }
+    .gear-panel { width: 260px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <div>
+      <div class="header-eyebrow">Content Operating System</div>
+      <div class="header-logo">GenX Glamping Guy <span>OS</span></div>
+    </div>
+  </div>
+  <div class="gear-wrap" id="gearWrap">
+    <button class="gear-btn" id="gearBtn" onclick="toggleGear()" title="API Key Settings">⚙️</button>
+    <div class="gear-panel" id="gearPanel">
+      <div class="gear-panel-label">Anthropic API Key</div>
+      <div class="api-key-row">
+        <input type="password" id="apiKey" class="api-key-input" placeholder="sk-ant-api03-…" autocomplete="off" onkeydown="if(event.key==='Enter')saveApiKey()">
+        <button class="api-save-btn" onclick="saveApiKey()">Save</button>
+      </div>
+      <div class="gear-hint">Stored in memory only. Never sent anywhere except Anthropic's API.</div>
+      <div class="gear-status" id="gearStatus">✓ API key saved</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <button class="nav-tab active" onclick="switchTab('flow', this)"><span class="tab-num">1</span> System Flow</button>
+  <button class="nav-tab" onclick="switchTab('brief', this)"><span class="tab-num">2</span> Brief Builder</button>
+  <button class="nav-tab" onclick="switchTab('quality', this)"><span class="tab-num">3</span> Quality Gate</button>
+  <button class="nav-tab" onclick="switchTab('channels', this)"><span class="tab-num">4</span> Channel Map</button>
+  <button class="nav-tab" onclick="switchTab('intake', this)"><span class="tab-num">5</span> Idea Intake</button>
+  <button class="nav-tab" onclick="switchTab('feedback', this)"><span class="tab-num">6</span> Feedback Loop</button>
+</nav>
+
+<main>
+
+  <!-- TAB 1: SYSTEM FLOW -->
+  <div class="tab-panel active" id="tab-flow">
+    <div class="page-header">
+      <div class="page-header-eyebrow">Module 01</div>
+      <h1>System Flow</h1>
+      <p>The full human + AI content loop — from raw idea to distribution and back again. Click any stage to expand.</p>
+    </div>
+    <div class="flow-stages" id="flowStages"></div>
+  </div>
+
+  <!-- TAB 2: BRIEF BUILDER -->
+  <div class="tab-panel" id="tab-brief">
+    <div class="page-header">
+      <div class="page-header-eyebrow">Module 02</div>
+      <h1>Brief Builder</h1>
+      <p>Deep intake → AI-generated story brief with hooks, AV script, and repurposing plan. Choose Summary or Full Handoff output.</p>
+    </div>
+    <div class="brief-layout">
+
+      <!-- LEFT: FORM -->
+      <div class="brief-form-col">
+
+        <!-- SECTION A: CONTENT BASICS -->
+        <div class="form-section">
+          <div class="form-section-header" onclick="toggleFormSection('sA')">
+            <div class="form-section-num">A</div>
+            <div class="form-section-meta">
+              <div class="form-section-title">Content Basics</div>
+              <div class="form-section-sub">Type, title, funnel stage, success metric</div>
+            </div>
+            <span class="form-section-chevron" id="sA-chevron">▼</span>
+          </div>
+          <div class="form-section-body" id="sA-body">
+            <div class="form-grid">
+              <div class="field">
+                <label>Content Type <span class="req">*</span></label>
+                <select id="b_type">
+                  <option value="">— Select —</option>
+                  <option>YouTube Video Script</option>
+                  <option>YouTube Description + Tags</option>
+                  <option>LinkedIn Post (founder voice)</option>
+                  <option>Blog Post (SEO/AEO)</option>
+                  <option>Email Newsletter</option>
+                  <option>Instagram Caption</option>
+                  <option>Short-form Reel Script</option>
+                  <option>Lead Magnet / Guide</option>
+                  <option>Podcast Show Notes</option>
+                  <option>YouTube Community Post</option>
+                  <option>Affiliate Product Review</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Working Title <span class="req">*</span></label>
+                <input type="text" id="b_title" placeholder="What is this piece called right now?">
+              </div>
+              <div class="field">
+                <label>Funnel Stage + Next Action <span class="req">*</span></label>
+                <select id="b_funnel">
+                  <option value="">— Select —</option>
+                  <option>Awareness — subscribe / follow</option>
+                  <option>Consideration — click affiliate link / save</option>
+                  <option>Decision — buy / book / sign up</option>
+                  <option>Retention — share / reply / join community</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Single Success Metric <span class="req">*</span></label>
+                <input type="text" id="b_metric" placeholder="One measurable outcome that defines success">
+              </div>
+              <div class="field">
+                <label>What NOT to Say <span class="req">*</span></label>
+                <textarea id="b_not" placeholder="Topics, tones, or phrases to avoid" style="min-height:64px;"></textarea>
+              </div>
+              <div class="field">
+                <label>Publish Date <span class="opt">optional</span></label>
+                <input type="date" id="b_date">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION B: AUDIENCE INSIGHT -->
+        <div class="form-section">
+          <div class="form-section-header" onclick="toggleFormSection('sB')">
+            <div class="form-section-num">B</div>
+            <div class="form-section-meta">
+              <div class="form-section-title">Audience Insight</div>
+              <div class="form-section-sub">Who they are, where they start, where you need them to go</div>
+            </div>
+            <span class="form-section-chevron" id="sB-chevron">▼</span>
+          </div>
+          <div class="form-section-body" id="sB-body">
+            <div class="form-grid">
+              <div class="field">
+                <label>Primary Audience <span class="req">*</span></label>
+                <select id="b_audience">
+                  <option value="">— Select —</option>
+                  <option>GenX first-timer (45–55, curious but cautious)</option>
+                  <option>Experienced camper upgrading to glamping</option>
+                  <option>Couples looking for weekend escapes</option>
+                  <option>Aspiring glamping hosts / entrepreneurs</option>
+                  <option>Gear-heads / early adopters</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Arriving Belief <span class="req">*</span><span class="field-hint">What do they already believe when they find this content?</span></label>
+                <textarea id="b_arriving" placeholder="e.g. Airstreams are too expensive and complicated for someone like me"></textarea>
+              </div>
+              <div class="field">
+                <label>Shifted Belief <span class="req">*</span><span class="field-hint">What should they believe after consuming it?</span></label>
+                <textarea id="b_belief" placeholder="e.g. There is a clear, affordable path to Airstream ownership that fits my life"></textarea>
+              </div>
+              <div class="field">
+                <label>Status Quo — What options do they have today? <span class="req">*</span></label>
+                <textarea id="b_statusquo" placeholder="What are they currently doing or considering instead?"></textarea>
+              </div>
+              <div class="field">
+                <label>Problem with the Status Quo <span class="req">*</span></label>
+                <textarea id="b_sqproblem" placeholder="What is frustrating, incomplete, or broken about those existing options?"></textarea>
+              </div>
+              <div class="field">
+                <label>Why They May Resist Changing <span class="opt">optional</span><span class="field-hint">Fear, inertia, cost concerns, past experience?</span></label>
+                <textarea id="b_resistance" placeholder="e.g. Scared of buying wrong model, overwhelmed by dealer experience, spouse isn't convinced" style="min-height:64px;"></textarea>
+              </div>
+              <div class="field">
+                <label>What They Need &amp; Why <span class="req">*</span></label>
+                <textarea id="b_need" placeholder="The real job-to-be-done beneath the surface question"></textarea>
+              </div>
+              <div class="field">
+                <label>What This Solution Offers That Others Don&apos;t <span class="req">*</span></label>
+                <textarea id="b_unique" placeholder="What makes this content, product, or approach genuinely different?"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION C: STORY & ANGLE -->
+        <div class="form-section">
+          <div class="form-section-header" onclick="toggleFormSection('sC')">
+            <div class="form-section-num">C</div>
+            <div class="form-section-meta">
+              <div class="form-section-title">Story &amp; Angle</div>
+              <div class="form-section-sub">Core angle, proof points, voice</div>
+            </div>
+            <span class="form-section-chevron" id="sC-chevron">▼</span>
+          </div>
+          <div class="form-section-body" id="sC-body">
+            <div class="form-grid">
+              <div class="field">
+                <label>Core Angle <span class="req">*</span></label>
+                <textarea id="b_angle" placeholder="The specific spin, hook, or frame that makes this piece worth making"></textarea>
+              </div>
+              <div class="field">
+                <label>Key Proof Points <span class="req">*</span></label>
+                <textarea id="b_proof" placeholder="Data, personal stories, demos, or credentials that make the angle credible"></textarea>
+              </div>
+              <div class="field">
+                <label>Voice &amp; Tone Note <span class="opt">optional</span></label>
+                <textarea id="b_voice" placeholder="How should this feel? Energy level, pacing, formality…" style="min-height:64px;"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION D: AVAILABLE MATERIAL -->
+        <div class="form-section">
+          <div class="form-section-header" onclick="toggleFormSection('sD')">
+            <div class="form-section-num">D</div>
+            <div class="form-section-meta">
+              <div class="form-section-title">Available Material</div>
+              <div class="form-section-sub">What footage, files, and content already exists</div>
+            </div>
+            <span class="form-section-chevron" id="sD-chevron">▼</span>
+          </div>
+          <div class="form-section-body" id="sD-body">
+            <div class="form-grid">
+              <div class="field">
+                <label>Captured Footage &amp; Assets <span class="opt">optional</span><span class="field-hint">Describe what you have. Keywords help the AI shape the story around real material.</span></label>
+                <textarea id="b_footage" placeholder="e.g. walk-through video of 2022 Bambi 16RB, exterior shots at campsite, dealer interview (30 min raw), close-ups of hitch setup, night shots with string lights" style="min-height:96px;"></textarea>
+              </div>
+              <div class="field">
+                <label>Related Content &amp; Reference Links <span class="opt">optional</span><span class="field-hint">Links or titles of existing videos, articles, or competitor content to inform this piece</span></label>
+                <textarea id="b_reference" placeholder="e.g. youtu.be/xyz — my first Airstream tour&#10;https://... competitor review&#10;Blog post: 'What I wish I knew before buying'" style="min-height:80px;"></textarea>
+              </div>
+              <div class="field">
+                <label>CTAs to Include <span class="opt">optional</span><span class="field-hint">Affiliate links, subscribe prompts, lead magnets, community links</span></label>
+                <textarea id="b_ctas" placeholder="e.g. affiliate link to Bambi 16RB on Airstream's site, subscribe CTA at 2-min mark, link to free towing guide in description" style="min-height:64px;"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="briefError" class="error-msg" style="margin-top:8px;">Please fill in all required fields before generating.</div>
+
+        <!-- OUTPUT MODE SELECTOR -->
+        <div class="output-mode-row">
+          <div class="output-mode-label">Output Mode</div>
+          <div class="output-mode-btns">
+            <button class="mode-btn active" id="mode-summary" onclick="setMode('summary')">
+              <span class="mode-icon">📋</span>
+              <span class="mode-name">Summary Brief</span>
+              <span class="mode-desc">High-level overview, fast to scan</span>
+            </button>
+            <button class="mode-btn" id="mode-full" onclick="setMode('full')">
+              <span class="mode-icon">📄</span>
+              <span class="mode-name">Full Handoff Brief</span>
+              <span class="mode-desc">Complete detail, ready for creator</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full" style="margin-top:16px;" onclick="generateBrief()">Generate Brief →</button>
+        <button class="btn btn-ghost btn-full" style="margin-top:8px;" onclick="clearBrief()">Clear All</button>
+      </div>
+
+      <!-- RIGHT: OUTPUT -->
+      <div class="output-panel" id="briefOutputPanel">
+        <div class="output-header">
+          <span class="output-title">Generated Brief</span>
+          <div class="output-actions">
+            <button class="output-btn" id="downloadBriefBtn" onclick="downloadBrief()" disabled>⬇ Download .docx</button>
+            <button class="output-btn" id="copyBriefBtn" onclick="copyBrief()" disabled>📋</button>
+          </div>
+        </div>
+        <div class="output-body" id="briefOutput">
+          <div class="output-placeholder">
+            <div class="icon">📄</div>
+            <p>Your brief will appear here — Fill in the required fields on the left and click Generate Brief. The AI will produce a structured one-page content brief ready to download.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /brief-layout -->
+  </div>
+
+  <!-- TAB 3: QUALITY GATE -->
+  <div class="tab-panel" id="tab-quality">
+    <div class="page-header">
+      <div class="page-header-eyebrow">Module 03</div>
+      <h1>Quality Gate</h1>
+      <p>Run every piece through this rubric before it ships. Check each criterion to build your readiness score.</p>
+    </div>
+    <div class="gate-score-row">
+      <div class="gate-score-num" id="gateScore">0%</div>
+      <div style="flex:1">
+        <div class="gate-score-label">Readiness Score</div>
+        <div class="gate-score-verdict" id="gateVerdict">Not ready — too many gaps</div>
+        <div style="margin-top:8px;"><div class="gate-progress"><div class="gate-progress-fill" id="gateBar" style="width:0%"></div></div></div>
+      </div>
+      <button class="gate-reset" onclick="resetGate()">Reset All</button>
+    </div>
+    <div style="margin-top:20px;" id="gateCategories"></div>
+  </div>
+
+  <!-- TAB 4: CHANNEL MAP -->
+  <div class="tab-panel" id="tab-channels">
+    <div class="page-header">
+      <div class="page-header-eyebrow">Module 04</div>
+      <h1>Channel Map</h1>
+      <p>Eight distribution channels with platform-specific guidance, content types, and priority signals.</p>
+    </div>
+    <div class="channel-grid" id="channelGrid"></div>
+  </div>
+
+  <!-- TAB 5: IDEA INTAKE -->
+  <div class="tab-panel" id="tab-intake">
+    <div class="page-header">
+      <div class="page-header-eyebrow">Module 05</div>
+      <h1>Idea Intake — Skeptic Filter</h1>
+      <p>Pressure-test an idea before it enters production. The AI plays devil's advocate so you don't waste time on weak content.</p>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="form-grid">
+          <div class="field">
+            <label>Content Idea <span class="req">*</span></label>
+            <textarea id="s_idea" placeholder="Describe the idea — what's the topic, angle, or concept?" style="min-height:100px;"></textarea>
+          </div>
+          <div class="field">
+            <label>Target Audience <span class="req">*</span></label>
+            <select id="s_audience">
+              <option value="">— Select —</option>
+              <option>GenX first-timer (45–55, curious but cautious)</option>
+              <option>Experienced camper upgrading to glamping</option>
+              <option>Couples looking for weekend escapes</option>
+              <option>Aspiring glamping hosts / entrepreneurs</option>
+              <option>Gear-heads / early adopters</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Why This, Why Now? <span class="opt">optional</span></label>
+            <textarea id="s_why" placeholder="What's the urgency or hook?" style="min-height:64px;"></textarea>
+          </div>
+          <div class="field">
+            <label>Content Format <span class="opt">optional</span></label>
+            <select id="s_format">
+              <option value="">— Select —</option>
+              <option>YouTube Video</option>
+              <option>Blog Post</option>
+              <option>LinkedIn Post</option>
+              <option>Email Newsletter</option>
+              <option>Short-form Reel</option>
+              <option>Podcast Episode</option>
+            </select>
+          </div>
+          <div id="skepticError" class="error-msg">Please fill in the required fields.</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" style="flex:1" onclick="runSkeptic()">Run Skeptic Filter →</button>
+            <button class="btn btn-ghost" onclick="clearSkeptic()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="skeptic-output">
+        <div class="output-header">
+          <span class="output-title">Skeptic Verdict</span>
+          <div class="output-actions">
+            <button class="output-btn" id="copySkepticBtn" onclick="copySkeptic()" disabled>📋 Copy</button>
+          </div>
+        </div>
+        <div class="output-body" id="skepticOutput">
+          <div class="output-placeholder">
+            <div class="icon">🔍</div>
+            <p>Describe your idea and run the filter. Get GREENLIGHT, DEVELOP FURTHER, or KILL IT — with reasoning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: FEEDBACK LOOP -->
+  <div class="tab-panel" id="tab-feedback">
+    <div class="page-header">
+      <div class="page-header-eyebrow">Module 06</div>
+      <h1>Feedback Loop</h1>
+      <p>Performance monitoring cadence — what to measure, when to measure it, and what feeds back into the system.</p>
+    </div>
+    <div class="feedback-grid" id="feedbackGrid"></div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════ DATA ═══════════════════════════
+
+const FLOW_STAGES = [
+  { num:1, title:'Source Material Database', sub:'The foundation everything else is built on', badge:'human', badgeLabel:'Human',
+    detail:`<p>Your source material library is the raw intelligence that makes repurposing possible at scale. Without a structured archive, AI has nothing good to work with.</p><ul><li><strong>Long-form video library</strong> — full transcripts of every YouTube video, tagged by topic and published date</li><li><strong>Community Q&A archive</strong> — questions and answers from YouTube comments, emails, and community posts</li><li><strong>Dealership + field notes</strong> — observations, quotes, and facts gathered from real-world research</li><li><strong>Product knowledge base</strong> — specs, known issues, model comparisons, affiliate product notes</li></ul>`},
+  { num:2, title:'Intelligence Feed', sub:'What\'s changing in the world you cover', badge:'both', badgeLabel:'Human + AI',
+    detail:`<p>A weekly signal scan that surfaces what's worth covering — before it becomes obvious to everyone else.</p><ul><li><strong>Trend monitoring</strong> — Airstream forums, RV subreddits, YouTube competitor gaps</li><li><strong>Search demand signals</strong> — keyword movements, Google Trends, YouTube autocomplete</li><li><strong>Audience signal</strong> — comments asking questions, community post engagement patterns</li><li><strong>Seasonal awareness</strong> — travel season calendars, Airstream model year announcements</li></ul>`},
+  { num:3, title:'Idea Intake + Skeptic Filter', sub:'Kill bad ideas early before they waste production time', badge:'ai', badgeLabel:'AI-Assisted',
+    detail:`<p>Ideas enter through a structured intake form and immediately face a skeptical interrogation. Most ideas that feel good in the shower don't survive first contact with a real audience problem.</p><ul><li><strong>Intake form</strong> — idea, audience, format, angle, and urgency captured before anything moves</li><li><strong>Skeptic Filter</strong> — AI pressure-tests the idea: who actually cares? does this solve a real problem? is there a better angle?</li><li><strong>Verdict system</strong> — GREENLIGHT, DEVELOP FURTHER, or KILL IT with explicit reasoning</li></ul>`},
+  { num:4, title:'Brief Process', sub:'Where downstream success or failure is determined', badge:'ai', badgeLabel:'AI-Assisted',
+    detail:`<p>The brief is the most leveraged document in the content operation. A weak brief produces weak content regardless of execution quality.</p><ul><li><strong>Belief shift</strong> — what should the audience believe after this that they didn't before?</li><li><strong>Core angle</strong> — the specific spin that makes this piece worth making</li><li><strong>Proof points</strong> — the evidence that makes the belief shift credible</li><li><strong>Guardrails</strong> — what NOT to say, tone boundaries, topics to avoid</li><li><strong>Distribution plan</strong> — where it goes, what gets repurposed, what the CTA is</li></ul>`},
+  { num:5, title:'AI Model Selection + Production', sub:'Different content needs different approaches', badge:'ai', badgeLabel:'AI-Led',
+    detail:`<p>AI doesn't replace production judgment — it executes within the system a human built. Model selection matters.</p><ul><li><strong>Long-form scripts</strong> — Claude: narrative structure, nuanced tone, brand voice consistency</li><li><strong>SEO/AEO content</strong> — Claude + structured prompts with keyword intent baked in</li><li><strong>Social repurposing</strong> — Claude for LinkedIn/email, briefer prompt structures for captions</li><li><strong>Image briefs</strong> — detailed visual direction prompts for Midjourney/DALL-E 3</li></ul>`},
+  { num:6, title:'Quality Gate', sub:'The most underbuilt part of most AI content operations', badge:'human', badgeLabel:'Human',
+    detail:`<p>AI can produce. Humans must inspect. The quality gate is a structured rubric — not a vibe check — run before anything publishes.</p><ul><li><strong>Brand voice</strong> — does it sound like the channel? would long-time subscribers notice something off?</li><li><strong>Factual accuracy</strong> — are model specs, prices, and claims verified?</li><li><strong>Audience fit</strong> — is this genuinely useful for the specific segment it's targeting?</li><li><strong>CTA clarity</strong> — is there one clear next step, not three competing ones?</li></ul>`},
+  { num:7, title:'Distribution + Repurposing', sub:'One piece of source content, eight outputs', badge:'both', badgeLabel:'Human + AI',
+    detail:`<p>The leverage in the system comes from repurposing — not producing more, but extracting more from what you produce.</p><ul><li><strong>Primary channel</strong> — YouTube long-form publishes first, indexed and crawlable</li><li><strong>Email</strong> — newsletter version within 48 hours of publish, personal tone</li><li><strong>LinkedIn</strong> — founder-voice post, one insight extracted and reframed</li><li><strong>Short-form</strong> — 3–5 Reel/Shorts clips pulled from best moments in the long-form</li><li><strong>Blog/SEO</strong> — transcript reformatted with headers, FAQs, and keyword structure</li></ul>`}
+];
+
+const GATE_CATEGORIES = [
+  { title:'Editorial Standards', items:[
+    { label:'Belief shift is specific and testable', desc:'Not "they\'ll know more" — name the exact shift in perception' },
+    { label:'One clear core angle (not three ideas fighting)', desc:'The piece has a single dominant argument or story' },
+    { label:'Written for one audience segment, not everyone', desc:'Trying to serve all audience types produces content for none of them' },
+    { label:'Opening hook earns the next 30 seconds', desc:'Would you keep watching/reading past the first sentence?' }
+  ]},
+  { title:'Brand & Voice', items:[
+    { label:'Sounds like the channel — GenX, direct, knowledgeable', desc:'Not corporate, not millennial-casual, not AI-generic' },
+    { label:'No claims that can\'t be verified', desc:'Specs, prices, stats — all confirmed against primary sources' },
+    { label:'Tone matches the funnel stage', desc:'Awareness content shouldn\'t sound like a sales pitch' },
+    { label:'Guardrails honored — nothing on the NOT list made it in', desc:'Check the brief\'s "What NOT to Say" section' }
+  ]},
+  { title:'Execution', items:[
+    { label:'One CTA — clearly stated, placed correctly', desc:'Multiple competing CTAs reduce total conversion on all of them' },
+    { label:'Thumbnail/headline works without the body copy', desc:'Would you click this without reading the description?' },
+    { label:'Repurposing assets identified and briefed', desc:'Which clips? Which quotes? Which images? Don\'t figure this out after publish' },
+    { label:'SEO/AEO basics addressed if text content', desc:'Primary keyword in title, headers used properly, FAQ structured for featured snippet' }
+  ]},
+  { title:'Audience Value', items:[
+    { label:'Solves a real, named problem the audience has', desc:'Not interesting to you — urgent or useful to them' },
+    { label:'New information or perspective they couldn\'t get elsewhere', desc:'Rehashing common knowledge won\'t build authority' },
+    { label:'Leaves the audience more capable or better equipped', desc:'What can they do after consuming this that they couldn\'t before?' },
+    { label:'Passes the "so what?" test at every section break', desc:'Would a skeptical reader skip this section? If yes, cut it.' }
+  ]}
+];
+
+const CHANNELS = [
+  { icon:'▶️', bg:'#FFE8E8', name:'YouTube', type:'Long-form Video', detail:'Primary channel. 10–18 min educational/documentary format. The source content that everything else is repurposed from. Optimize title, description, chapters, and end screen.', tags:['Primary','SEO','Evergreen','Revenue'] },
+  { icon:'📧', bg:'#E8F4FF', name:'Email Newsletter', type:'Owned Audience', detail:'Deploy within 48 hours of YouTube publish. Personal tone — write as if to one person. Link to video but give standalone value. Subject line drives everything.', tags:['Owned','High Trust','Retention'] },
+  { icon:'💼', bg:'#EEF2FF', name:'LinkedIn', type:'Founder Voice', detail:'One insight extracted from the video, reframed for a business/creator audience. No hashtag soup. No "I\'m excited to share." First line must earn the click.', tags:['B2B Reach','Authority','Repurposed'] },
+  { icon:'📱', bg:'#F0FFF4', name:'Reels / Shorts', type:'Short-form Video', detail:'45–90 seconds. Pull the most surprising or useful moment from the long-form. Hook in first 3 seconds. No talking head — show the thing. Caption burns in key point.', tags:['Discovery','Algorithm','Repurposed'] },
+  { icon:'📝', bg:'#FFFBEB', name:'Blog / SEO', type:'Search-Optimized Text', detail:'Transcript reformatted with H2 structure, FAQ blocks, and keyword intent. Target AEO featured snippet opportunities. Evergreen content that compounds over time.', tags:['SEO','AEO','Evergreen','Affiliate'] },
+  { icon:'📸', bg:'#FFF0F8', name:'Instagram', type:'Visual + Caption', detail:'Image-forward. Strong brand visual with brief, punchy caption. Story version for behind-the-scenes. Carousels for list-format content. Link in bio for CTAs.', tags:['Visual','Discovery','Lifestyle'] },
+  { icon:'💬', bg:'#F0FFFC', name:'Community Post', type:'YouTube Community', detail:'Pre-publish teaser OR post-publish engagement driver. Ask a question related to the video topic. Builds feed presence between uploads. Under 150 words.', tags:['Engagement','Algorithm','Retention'] },
+  { icon:'🎙️', bg:'#F5F0FF', name:'Podcast / Audio', type:'Audio Repurpose', detail:'Strip audio from long-form videos with minimal editing. Add intro/outro. Syndicate to Spotify and Apple Podcasts. Show notes from the blog version. Low lift, new audience.', tags:['Low Effort','Syndication','New Audience'] }
+];
+
+const FEEDBACK_CADENCE = [
+  { cadence:'Within 48 Hours', title:'Early Signal Check', items:['Click-through rate vs channel average','First-hour views (algorithm indicator)','Comment sentiment — are people asking follow-up questions?','Email open rate and click rate'] },
+  { cadence:'Week 1', title:'Performance Baseline', items:['Views, watch time, and average view duration','Subscriber adds attributed to this video','Affiliate link clicks and conversion (if applicable)','LinkedIn engagement rate vs post average'] },
+  { cadence:'Month 1', title:'Content ROI Review', items:['Total revenue attributed (affiliate + AdSense share)','SEO position for target keyword(s)','Repurposed content performance vs primary','Audience questions generated — any brief opportunities?'] },
+  { cadence:'Quarterly', title:'System Calibration', items:['Which content types are over/underperforming?','What audience segment is growing fastest?','Which channels are converting vs just reaching?','Update brief templates based on top performers'] },
+  { cadence:'Ongoing', title:'Feed Back Into the System', items:['Top comments → new idea intake tickets','High-performing clips → signal for next long-form angle','Low performers → audit against Quality Gate rubric','Affiliate conversion data → update product proof points'] }
+];
+
+// ═══════════════════════════ RENDER ═══════════════════════════
+
+function renderFlow() {
+  document.getElementById('flowStages').innerHTML = FLOW_STAGES.map((s,i) => `
+    <div class="flow-stage" id="stage${i}">
+      <div class="flow-stage-header" onclick="toggleStage(${i})">
+        <div class="stage-num">${s.num}</div>
+        <div class="stage-meta">
+          <div class="stage-title">${s.title}</div>
+          <div class="stage-sub">${s.sub}</div>
+        </div>
+        <span class="stage-badge badge-${s.badge}">${s.badgeLabel}</span>
+        <span class="stage-chevron">▼</span>
+      </div>
+      <div class="flow-stage-body"><div class="flow-detail">${s.detail}</div></div>
+    </div>`).join('');
+}
+
+function toggleStage(i) {
+  document.getElementById(`stage${i}`).classList.toggle('open');
+}
+
+function renderGate() {
+  document.getElementById('gateCategories').innerHTML = `<div class="gate-categories">${
+    GATE_CATEGORIES.map((cat,ci) => `
+      <div>
+        <div class="gate-cat-title">${cat.title}</div>
+        <div class="gate-items">
+          ${cat.items.map((item,ii) => `
+            <div class="gate-item" id="gate_${ci}_${ii}" onclick="toggleGate(${ci},${ii})">
+              <div class="gate-check">✓</div>
+              <div class="gate-item-content">
+                <div class="gate-item-label">${item.label}</div>
+                <div class="gate-item-desc">${item.desc}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>`).join('')
+  }</div>`;
+  updateGateScore();
+}
+
+function toggleGate(ci, ii) {
+  document.getElementById(`gate_${ci}_${ii}`).classList.toggle('checked');
+  updateGateScore();
+}
+
+function updateGateScore() {
+  const all = document.querySelectorAll('.gate-item');
+  const checked = document.querySelectorAll('.gate-item.checked');
+  const pct = all.length ? Math.round((checked.length / all.length) * 100) : 0;
+  document.getElementById('gateScore').textContent = pct + '%';
+  document.getElementById('gateBar').style.width = pct + '%';
+  let v = 'Not ready — too many gaps';
+  if (pct === 100) v = 'Ship it — all criteria met ✓';
+  else if (pct >= 80) v = 'Ready with minor revisions';
+  else if (pct >= 60) v = 'Needs work before publishing';
+  document.getElementById('gateVerdict').textContent = v;
+}
+
+function resetGate() {
+  document.querySelectorAll('.gate-item.checked').forEach(el => el.classList.remove('checked'));
+  updateGateScore();
+}
+
+function renderChannels() {
+  document.getElementById('channelGrid').innerHTML = CHANNELS.map(ch => `
+    <div class="channel-card">
+      <div class="channel-card-header">
+        <div class="channel-icon" style="background:${ch.bg}">${ch.icon}</div>
+        <div><div class="channel-name">${ch.name}</div><div class="channel-type">${ch.type}</div></div>
+      </div>
+      <div class="channel-card-body">
+        <div class="channel-detail">${ch.detail}</div>
+        <div class="channel-tags">${ch.tags.map(t => `<span class="channel-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+function renderFeedback() {
+  document.getElementById('feedbackGrid').innerHTML = FEEDBACK_CADENCE.map(fc => `
+    <div class="feedback-card">
+      <div class="feedback-cadence">${fc.cadence}</div>
+      <h3>${fc.title}</h3>
+      <ul class="feedback-list">${fc.items.map(item => `<li>${item}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+// ═══════════════════════════ NAV ═══════════════════════════
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════ GEAR PANEL ═══════════════════════════
+
+let _apiKey = '';
+
+function toggleGear() {
+  const panel = document.getElementById('gearPanel');
+  const btn = document.getElementById('gearBtn');
+  const isOpen = panel.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+  if (isOpen) document.getElementById('apiKey').focus();
+}
+
+function saveApiKey() {
+  const val = document.getElementById('apiKey').value.trim();
+  if (!val) return;
+  _apiKey = val;
+  const btn = document.getElementById('gearBtn');
+  btn.classList.add('keyset');
+  btn.classList.remove('open');
+  document.getElementById('gearPanel').classList.remove('open');
+  const status = document.getElementById('gearStatus');
+  status.style.display = 'block';
+  setTimeout(() => { status.style.display = 'none'; }, 2500);
+}
+
+// Close gear panel when clicking outside
+document.addEventListener('click', function(e) {
+  const wrap = document.getElementById('gearWrap');
+  if (wrap && !wrap.contains(e.target)) {
+    document.getElementById('gearPanel').classList.remove('open');
+    document.getElementById('gearBtn').classList.remove('open');
+  }
+});
+
+// ═══════════════════════════ BRIEF BUILDER ═══════════════════════════
+
+let storedBrief = '';
+let briefMode = 'summary'; // 'summary' | 'full'
+
+// Form section accordion IDs open by default
+const BRIEF_REQ = ['b_type','b_title','b_audience','b_arriving','b_belief','b_statusquo','b_sqproblem','b_need','b_unique','b_angle','b_proof','b_funnel','b_metric','b_not'];
+
+// Open first section by default on load
+(function() {
+  const first = document.getElementById('sA-body');
+  if (first) { first.closest('.form-section').classList.add('open'); }
+})();
+
+function toggleFormSection(id) {
+  const body = document.getElementById(id + '-body');
+  const section = body.closest('.form-section');
+  section.classList.toggle('open');
+}
+
+function setMode(mode) {
+  briefMode = mode;
+  document.getElementById('mode-summary').classList.toggle('active', mode === 'summary');
+  document.getElementById('mode-full').classList.toggle('active', mode === 'full');
+}
+
+function validateBrief() {
+  let ok = true;
+  // Open all sections so errors are visible
+  ['sA','sB','sC'].forEach(id => {
+    document.getElementById(id + '-body').closest('.form-section').classList.add('open');
+  });
+  BRIEF_REQ.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!el.value.trim()) { el.classList.add('error'); ok = false; }
+    else el.classList.remove('error');
+  });
+  return ok;
+}
+
+async function generateBrief() {
+  const errEl = document.getElementById('briefError');
+  errEl.style.display = 'none';
+  if (!validateBrief()) {
+    errEl.textContent = 'Please fill in all required fields before generating.';
+    errEl.style.display = 'block';
+    const firstErr = document.querySelector('#tab-brief .error');
+    if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (!_apiKey) {
+    errEl.textContent = 'Add your Anthropic API key via the \u2699\ufe0f settings icon in the header.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const out = document.getElementById('briefOutput');
+  out.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>Building your brief\u2026</p></div>';
+  document.getElementById('downloadBriefBtn').disabled = true;
+  document.getElementById('copyBriefBtn').disabled = true;
+
+  const g = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+
+  const isFull = briefMode === 'full';
+
+  const systemPrompt = `You are a senior content strategist and story director for GenX Glamping Guy, a YouTube channel and media brand about Airstream ownership, glamping, and the RV lifestyle targeting GenX adults (45-60). You produce deeply strategic content briefs that give creators everything they need to execute with confidence.
+
+You will output a ${isFull ? 'FULL HANDOFF BRIEF' : 'SUMMARY BRIEF'} in structured markdown.
+
+${isFull ? `For a FULL HANDOFF BRIEF, include ALL of these sections in order:
+
+**BRIEF SUMMARY**
+One paragraph, the whole story in plain language.
+
+**AUDIENCE JOURNEY**
+- Arriving belief (what they think when they start)
+- Shifted belief (what they believe by the end)
+- Status quo (what options they have today)
+- Problem with the status quo
+- Why they resist change
+- What they truly need
+- Why this solution is different
+
+**5 HOOK OPTIONS**
+Write exactly 5 distinct hooks numbered 1-5, each a complete opening line or question. Make each one hit a different emotional or informational angle based on the audience insight. Label each with its approach (e.g. "Fear-based", "Curiosity", "Credibility", "Contrast", "Story").
+
+**CORE ANGLE & STORY SPINE**
+The central argument and narrative arc in 3-5 bullet points.
+
+**KEY PROOF POINTS**
+Bulleted evidence, stories, or demonstrations.
+
+**AV SCRIPT OUTLINE**
+A table with 4 columns: Chapter | Theme | Visuals | Narration/Script Notes
+Include 5-7 chapters. The Visuals column should reference available footage where possible. Narration column should include suggested script direction, not full copy.
+Format as a markdown table.
+
+**FOOTAGE & PRODUCTION TIPS**
+Based on what footage is available and what this story needs, suggest 4-6 specific additional shots, graphics, or images to strengthen the piece. Explain briefly why each one matters.
+
+**GUARDRAILS**
+What NOT to say or show. Tone boundaries.
+
+**SUCCESS METRIC**
+Single measurable outcome.
+
+**CTAs**
+All calls to action, placement recommendations.
+
+**REPURPOSING IDEAS**
+For each of 4 channels (LinkedIn, Email Newsletter, Short-form Reel, Blog/SEO), provide:
+- Why this content works for that channel
+- What angle or format to use
+- A ready-to-use AI prompt they can paste to generate that repurposed piece
+
+Format repurposing section as: Channel name as bold header, then rationale, then "AI PROMPT:" on its own line followed by the prompt in a code block.` 
+
+: `For a SUMMARY BRIEF, include these sections:
+
+**BRIEF SUMMARY**
+One paragraph overview of the whole piece.
+
+**AUDIENCE JOURNEY**
+Arriving belief → Shifted belief. Two sentences max per item. Status quo and why it fails.
+
+**5 HOOK OPTIONS**
+Exactly 5 hooks numbered 1-5, each with a one-word approach label.
+
+**CORE ANGLE**
+The main argument in 2-3 sentences.
+
+**AV SCRIPT OUTLINE**
+Condensed table: Chapter | Theme | Visuals | Narration Notes. 4-5 chapters only.
+
+**GUARDRAILS + SUCCESS METRIC**
+Combined section. What to avoid, and the one metric that matters.
+
+**REPURPOSING IDEAS**
+3 channels, one sentence rationale each, plus a one-line AI prompt for each.`}
+
+Write in clear, direct editorial language. Use markdown formatting throughout. Output the brief document only — no preamble or sign-off.`;
+
+  const userPrompt = [
+    'CONTENT TYPE: ' + g('b_type'),
+    'WORKING TITLE: ' + g('b_title'),
+    'PRIMARY AUDIENCE: ' + g('b_audience'),
+    'ARRIVING BELIEF: ' + g('b_arriving'),
+    'SHIFTED BELIEF: ' + g('b_belief'),
+    'STATUS QUO — CURRENT OPTIONS: ' + g('b_statusquo'),
+    'PROBLEM WITH STATUS QUO: ' + g('b_sqproblem'),
+    g('b_resistance') ? 'WHY THEY RESIST CHANGE: ' + g('b_resistance') : '',
+    'WHAT THEY TRULY NEED: ' + g('b_need'),
+    'WHAT THIS SOLUTION OFFERS THAT OTHERS DON\'T: ' + g('b_unique'),
+    'CORE ANGLE: ' + g('b_angle'),
+    'KEY PROOF POINTS: ' + g('b_proof'),
+    'FUNNEL STAGE + CTA: ' + g('b_funnel'),
+    'SUCCESS METRIC: ' + g('b_metric'),
+    'WHAT NOT TO SAY: ' + g('b_not'),
+    g('b_voice')    ? 'VOICE & TONE NOTE: ' + g('b_voice') : '',
+    g('b_footage')  ? 'CAPTURED FOOTAGE & ASSETS: ' + g('b_footage') : '',
+    g('b_reference')? 'REFERENCE CONTENT & LINKS: ' + g('b_reference') : '',
+    g('b_ctas')     ? 'CTAs TO INCLUDE: ' + g('b_ctas') : '',
+    g('b_date')     ? 'PUBLISH DATE: ' + g('b_date') : '',
+  ].filter(Boolean).join('\n');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': _apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: isFull ? 4000 : 2000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'API error ' + res.status);
+    const text = data.content[0].text;
+    storedBrief = text;
+    out.innerHTML = '<div class="brief-doc">' + renderBriefHtml(text) + '</div>';
+    document.getElementById('downloadBriefBtn').disabled = false;
+    document.getElementById('copyBriefBtn').disabled = false;
+  } catch(err) {
+    out.innerHTML = '<div class="output-placeholder"><div class="icon">\u26a0\ufe0f</div><p style="color:var(--red)">' + err.message + '</p></div>';
+  }
+}
+
+function renderBriefHtml(text) {
+  const lines = text.split('\n');
+  let html = '';
+  let inList = false;
+  let inTable = false;
+  let tableRows = [];
+  let inCodeBlock = false;
+  let codeLines = [];
+
+  const flushList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  const flushTable = () => {
+    if (!inTable) return;
+    if (tableRows.length > 1) {
+      html += '<div style="overflow-x:auto;"><table class="av-table">';
+      // Header row
+      const headers = tableRows[0].split('|').map(c => c.trim()).filter(c => c);
+      html += '<thead><tr>' + headers.map(h => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>';
+      // Data rows (skip separator row)
+      for (let i = 1; i < tableRows.length; i++) {
+        const cells = tableRows[i].split('|').map(c => c.trim()).filter(c => c);
+        if (cells.every(c => /^[-:]+$/.test(c))) continue; // separator
+        html += '<tr>' + cells.map((c, ci) => {
+          const cls = ci === 0 ? ' class="col-chapter"' : ci === 1 ? ' class="col-theme"' : '';
+          return '<td' + cls + '>' + inlineMd(c) + '</td>';
+        }).join('') + '</tr>';
+      }
+      html += '</tbody></table></div>';
+    }
+    tableRows = [];
+    inTable = false;
+  };
+
+  lines.forEach(line => {
+    const t = line.trim();
+
+    // Code block toggle
+    if (t.startsWith('```')) {
+      if (!inCodeBlock) {
+        flushList();
+        inCodeBlock = true;
+        codeLines = [];
+      } else {
+        inCodeBlock = false;
+        html += '<div class="repurpose-prompt">' + codeLines.join('\n').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>';
+        codeLines = [];
+      }
+      return;
+    }
+    if (inCodeBlock) { codeLines.push(line); return; }
+
+    // Table rows
+    if (t.startsWith('|')) {
+      flushList();
+      if (!inTable) inTable = true;
+      tableRows.push(t);
+      return;
+    } else if (inTable) {
+      flushTable();
+    }
+
+    if (!t) { flushList(); return; }
+
+    // H1 (# Header)
+    if (t.startsWith('# ')) {
+      flushList();
+      html += '<h1 style="font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--navy);margin:24px 0 8px;">' + inlineMd(t.slice(2)) + '</h1>';
+      return;
+    }
+
+    // Bold-only line = H2 section header (**Section Name** or **Section Name:**)
+    const h2Match = t.match(/^\*\*([^*]+)\*\*:?\s*$/);
+    if (h2Match) {
+      flushList();
+      html += '<h2>' + h2Match[1].replace(/:$/, '') + '</h2>';
+      return;
+    }
+
+    // ALL-CAPS header
+    if (/^[A-Z][A-Z\s\/+\-&]+:\s*$/.test(t)) {
+      flushList();
+      html += '<h2>' + t.replace(/:$/, '') + '</h2>';
+      return;
+    }
+
+    // Repurposing "AI PROMPT:" label
+    if (t.match(/^AI PROMPT:/i)) {
+      flushList();
+      html += '<div class="repurpose-prompt-label">AI Prompt</div>';
+      return;
+    }
+
+    // Numbered hook (1. **Label** — text)
+    const hookMatch = t.match(/^(\d+)\.\s+\*\*([^*]+)\*\*\s*[—–-]?\s*(.*)/);
+    if (hookMatch) {
+      flushList();
+      html += '<div class="hook-card"><div class="hook-num">' + hookMatch[1] + '</div><div class="hook-text"><strong>' + hookMatch[2] + '</strong> ' + (hookMatch[3] ? '— ' + inlineMd(hookMatch[3]) : '') + '</div></div>';
+      return;
+    }
+
+    // Numbered plain item (1. text)
+    if (/^\d+\.\s/.test(t)) {
+      flushList();
+      const content = t.replace(/^\d+\.\s/, '');
+      html += '<div class="hook-card"><div class="hook-num">' + t.match(/^(\d+)/)[1] + '</div><div class="hook-text">' + inlineMd(content) + '</div></div>';
+      return;
+    }
+
+    // Bullet
+    if (/^[-•*]\s/.test(t)) {
+      if (!inList) { html += '<ul>'; inList = true; }
+      html += '<li>' + inlineMd(t.replace(/^[-•*]\s/, '')) + '</li>';
+      return;
+    }
+
+    flushList();
+    html += '<p>' + inlineMd(t) + '</p>';
+  });
+
+  flushList();
+  flushTable();
+  return html;
+}
+
+function inlineMd(text) {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code style="background:var(--offwhite);padding:1px 5px;border-radius:3px;font-size:11px;">$1</code>');
+}
+
+function clearBrief() {
+  const allFields = [...BRIEF_REQ, 'b_voice', 'b_footage', 'b_reference', 'b_ctas', 'b_date', 'b_resistance'];
+  allFields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('error'); }
+  });
+  storedBrief = '';
+  document.getElementById('briefOutput').innerHTML = '<div class="output-placeholder"><div class="icon">\ud83d\udcc4</div><p>Your brief will appear here \u2014 Fill in the required fields on the left and click Generate Brief. The AI will produce a structured one-page content brief ready to download.</p></div>';
+  document.getElementById('downloadBriefBtn').disabled = true;
+  document.getElementById('copyBriefBtn').disabled = true;
+  document.getElementById('briefError').style.display = 'none';
+}
+
+function copyBrief() {
+  if (!storedBrief) return;
+  navigator.clipboard.writeText(storedBrief).then(() => showToast('Brief copied to clipboard'));
+}
+
+function downloadBrief() {
+  if (!storedBrief) return;
+  const title = document.getElementById('b_title').value.trim() || 'content-brief';
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const modeLabel = briefMode === 'full' ? '-full' : '-summary';
+  buildDocx(storedBrief, slug + modeLabel + '-brief.docx', title);
+}
+
+// ═══════════════════════════ DOCX GENERATION (docx.js) ═══════════════════════════
+
+async function buildDocx(text, filename, titleText) {
+  try {
+    const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = docx;
+
+    const children = [];
+
+    // Title
+    children.push(new Paragraph({
+      text: titleText,
+      heading: HeadingLevel.TITLE,
+      spacing: { after: 120 }
+    }));
+
+    // Subtitle
+    children.push(new Paragraph({
+      children: [new TextRun({ text: 'GenX Glamping Guy \u2014 Content Brief', color: '2A9D8F', size: 22 })],
+      spacing: { after: 400 }
+    }));
+
+    // Parse content
+    const lines = text.split('\n');
+    let pendingListItems = [];
+
+    const flushList = () => {
+      if (pendingListItems.length) {
+        pendingListItems.forEach(item => {
+          children.push(new Paragraph({
+            children: [new TextRun({ text: '\u2022  ' + item })],
+            indent: { left: 360 },
+            spacing: { after: 60 }
+          }));
+        });
+        pendingListItems = [];
+      }
+    };
+
+    lines.forEach(line => {
+      const t = line.trim();
+      if (!t) { flushList(); return; }
+
+      // Bold-only header
+      const headerMatch = t.match(/^\*\*([^*]+)\*\*:?\s*$/);
+      if (headerMatch) {
+        flushList();
+        children.push(new Paragraph({
+          children: [new TextRun({ text: headerMatch[1].replace(/:$/, ''), bold: true, color: '2A9D8F', size: 24 })],
+          spacing: { before: 240, after: 80 },
+          border: { bottom: { color: 'DDDDDD', size: 6, space: 4, style: 'single' } }
+        }));
+        return;
+      }
+
+      // ALL-CAPS header
+      if (/^[A-Z][A-Z\s\/+\-]+:\s*$/.test(t)) {
+        flushList();
+        children.push(new Paragraph({
+          children: [new TextRun({ text: t.replace(/:$/, ''), bold: true, color: '2A9D8F', size: 24 })],
+          spacing: { before: 240, after: 80 }
+        }));
+        return;
+      }
+
+      // Bullet
+      if (/^[-•*]\s/.test(t) || /^\d+\.\s/.test(t)) {
+        const content = t.replace(/^[-•*]\s/, '').replace(/^\d+\.\s/, '');
+        pendingListItems.push(content);
+        return;
+      }
+
+      flushList();
+      // Inline bold parsing
+      const runs = [];
+      const parts = t.split(/(\*\*[^*]+\*\*)/g);
+      parts.forEach(part => {
+        const bold = part.match(/^\*\*([^*]+)\*\*$/);
+        if (bold) runs.push(new TextRun({ text: bold[1], bold: true }));
+        else if (part) runs.push(new TextRun({ text: part }));
+      });
+      children.push(new Paragraph({ children: runs, spacing: { after: 80 } }));
+    });
+
+    flushList();
+
+    const doc = new Document({
+      sections: [{ properties: {}, children }]
+    });
+
+    const buffer = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(buffer);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+    showToast('Brief downloaded as .docx');
+
+  } catch(err) {
+    showToast('Download failed: ' + err.message);
+    console.error('docx error:', err);
+  }
+}
+
+// ═══════════════════════════ SKEPTIC FILTER ═══════════════════════════
+
+let storedSkeptic = '';
+
+async function runSkeptic() {
+  const errEl = document.getElementById('skepticError');
+  errEl.style.display = 'none';
+  const idea = document.getElementById('s_idea').value.trim();
+  const audience = document.getElementById('s_audience').value.trim();
+  if (!idea || !audience) { errEl.style.display = 'block'; return; }
+  if (!_apiKey) { errEl.textContent = 'Add your Anthropic API key via the \u2699\ufe0f settings icon in the header.'; errEl.style.display = 'block'; return; }
+  const out = document.getElementById('skepticOutput');
+  out.innerHTML = `<div class="loading-state"><div class="spinner"></div><p>Running the filter…</p></div>`;
+  document.getElementById('copySkepticBtn').disabled = true;
+  const why = document.getElementById('s_why').value.trim();
+  const fmt = document.getElementById('s_format').value.trim();
+  const prompt = `Content Idea: ${idea}\nTarget Audience: ${audience}${why?'\nWhy This, Why Now: '+why:''}${fmt?'\nIntended Format: '+fmt:''}\n\nApply your skeptic filter. First line: your verdict — GREENLIGHT, DEVELOP FURTHER, or KILL IT. Then explain your reasoning (3–5 sentences). Then 2–3 specific concerns or improvements. If DEVELOP FURTHER, suggest one stronger angle.`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':_apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({ model:'claude-sonnet-4-20250514', max_tokens:1000,
+        system:`You are a brutally honest senior content strategist for GenX Glamping Guy — a YouTube channel about Airstream ownership and glamping for GenX adults (45–60). You pressure-test ideas before they enter production. You are skeptical by default. You know the audience deeply. You can tell the difference between "interesting to the creator" and "urgent to the audience." Be direct and specific. Start your response with exactly one of: GREENLIGHT, DEVELOP FURTHER, or KILL IT on its own line.`,
+        messages:[{role:'user',content:prompt}] })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'API error');
+    const text = data.content[0].text;
+    storedSkeptic = text;
+    const lines = text.split('\n');
+    const first = lines[0].trim().toUpperCase();
+    let cls='verdict-DEVELOP', icon='🔶', label='DEVELOP FURTHER';
+    if (first.includes('GREENLIGHT')) { cls='verdict-GREENLIGHT'; icon='✅'; label='GREENLIGHT'; }
+    else if (first.includes('KILL')) { cls='verdict-KILL'; icon='🚫'; label='KILL IT'; }
+    const rest = lines.slice(1).join('\n').trim();
+    const restHtml = rest.split('\n').filter(l=>l.trim()).map(l=>`<p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px;">${l}</p>`).join('');
+    out.innerHTML = `<div class="verdict-banner ${cls}"><div class="verdict-icon">${icon}</div><div class="verdict-label">${label}</div></div><div style="padding:20px 24px;">${restHtml}</div>`;
+    document.getElementById('copySkepticBtn').disabled = false;
+  } catch(err) {
+    out.innerHTML = `<div class="output-placeholder"><div class="icon">⚠️</div><p style="color:var(--red)">${err.message}</p></div>`;
+  }
+}
+
+function clearSkeptic() {
+  ['s_idea','s_why'].forEach(id=>document.getElementById(id).value='');
+  ['s_audience','s_format'].forEach(id=>document.getElementById(id).value='');
+  storedSkeptic='';
+  document.getElementById('skepticOutput').innerHTML=`<div class="output-placeholder"><div class="icon">🔍</div><p>Describe your idea and run the filter. Get GREENLIGHT, DEVELOP FURTHER, or KILL IT — with reasoning.</p></div>`;
+  document.getElementById('copySkepticBtn').disabled=true;
+  document.getElementById('skepticError').style.display='none';
+}
+
+function copySkeptic() {
+  if(!storedSkeptic) return;
+  navigator.clipboard.writeText(storedSkeptic).then(()=>showToast('Verdict copied to clipboard'));
+}
+
+// ═══════════════════════════ TOAST ═══════════════════════════
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ═══════════════════════════ INIT ═══════════════════════════
+
+renderFlow();
+renderGate();
+renderChannels();
+renderFeedback();
+</script>
+</body>
+</html>
